@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { CalendarDays, ClipboardList, Dumbbell, House, Star, Stethoscope, Users, type LucideIcon } from 'lucide-react'
 import { DOMAIN_ORDER } from '../config/domains'
+import { Logo } from './Logo'
 import { PLANS } from '../config/plans'
 import { useStore } from '../store/AppStore'
 import { navigate } from '../store/router'
@@ -35,8 +36,9 @@ export function Layout({ section, children }: { section: string; children: React
   return (
     <div className="app">
       <header className="topbar">
-        <button className="brand" onClick={() => navigate(items[0].path)}>
-          Parcours <span>E-sport</span>
+        <button className="brand" aria-label="Parcours E-sport, accueil" onClick={() => navigate(items[0].path)}>
+          <Logo size={30} />
+          <span>Parcours <span>E-sport</span></span>
         </button>
         <select
           className="role-select"

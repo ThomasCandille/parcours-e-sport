@@ -32,7 +32,11 @@ h1, h2, h3, p { margin: 0; }
   background: var(--color-header); color: var(--color-header-text);
 }
 .brand { min-width: 0; text-align: left; background: none; border: 0; font-weight: 800; font-size: .95rem; line-height: 1.05; text-transform: uppercase; padding: 0; color: inherit; }
-.brand span { color: var(--color-primary-light); }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand .logo { flex-shrink: 0; }
+/* sur téléphone, pas la place pour le nom à côté du sélecteur : le logo seul */
+@media (max-width: 420px) { .brand > span { display: none; } }
+.brand span span { color: var(--color-primary-light); }
 .role-select { margin-left: auto; flex-shrink: 0; background: rgba(255,255,255,.12); border: 0; border-radius: var(--radius-sm); padding: 6px 8px; color: inherit; }
 .role-select option { color: #111; }
 .avatar { flex-shrink: 0; border: 1px solid rgba(255,255,255,.3); background: none; color: inherit; border-radius: 0; padding: 4px 10px; font-size: .75rem; }
