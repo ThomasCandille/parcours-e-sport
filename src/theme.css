@@ -1,44 +1,53 @@
 /*
- * Thème de l'application.
- * Toute la charte graphique passe par ces variables : pour appliquer le style final,
- * il suffit de modifier les valeurs ci-dessous (couleurs, police, arrondis…).
+ * Thème de l'application, d'après la charte graphique.
+ * Couleurs dominantes : blanc cassé et bleu nuit. Accents : cyan et orange.
+ * Police : Syne (Google Fonts, chargée dans index.html).
  */
 :root {
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: 'Syne', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --color-bg: #f5f6f8;
+  /* Charte */
+  --color-ink: #140822;    /* bleu nuit */
+  --color-cream: #fffbf3;  /* blanc cassé */
+  --color-cyan: #5ab5a5;
+  --color-orange: #ffbe00;
+  --gradient-cyan: linear-gradient(160deg, var(--color-ink) 30%, var(--color-cyan));
+  --gradient-orange: linear-gradient(160deg, var(--color-ink) 30%, var(--color-orange));
+
+  --color-bg: var(--color-cream);
   --color-surface: #ffffff;
-  --color-text: #1f2937;
-  --color-muted: #6b7280;
-  --color-border: #e5e7eb;
-  --color-chip: #eef0f3;
+  --color-text: var(--color-ink);
+  --color-muted: #5f566b;
+  --color-border: #ebe4d6;
+  --color-chip: #f3ede2;
 
-  --color-header: #1f2937;
-  --color-header-text: #ffffff;
-  --color-arena: #1f2937;
+  --color-header: var(--color-ink);
+  --color-header-text: var(--color-cream);
+  --color-arena: var(--color-ink);
 
-  --color-primary: #2563eb;
-  --color-primary-light: #93c5fd;
-  --color-primary-soft: #e8efff;
-  --color-primary-contrast: #ffffff;
-  --color-accent: #f59e0b;
+  --color-primary: var(--color-cyan);
+  --color-primary-text: #23796b; /* cyan foncé : lisible en texte sur fond clair */
+  --color-primary-light: var(--color-cyan);
+  --color-primary-soft: #e3f3f0;
+  --color-primary-contrast: var(--color-ink); /* texte sur fond cyan ou orange */
+  --color-accent: var(--color-orange);
 
-  --color-success: #16a34a;
-  --color-success-bg: #e7f6ec;
-  --color-warning: #d97706;
-  --color-warning-text: #92400e;
-  --color-warning-bg: #fef3c7;
-  --color-danger: #dc2626;
-  --color-danger-bg: #fde8e8;
+  --color-success: #1f8a4c;
+  --color-success-bg: #e4f4ea;
+  --color-warning: #c98a00;
+  --color-warning-text: #7a5300;
+  --color-warning-bg: #fff3cc;
+  --color-danger: #d23b3b;
+  --color-danger-bg: #fbe6e6;
 
   /* Couleurs des formules (Découverte / Pro / Élite) */
-  --color-tier-free: #6b7280;
-  --color-tier-pro: #2563eb;
-  --color-tier-elite: #7c3aed;
+  --color-tier-free: #a79fb3;
+  --color-tier-pro: var(--color-cyan);
+  --color-tier-elite: var(--color-orange);
 
   --radius: 14px;
   --radius-sm: 10px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 2px rgba(20, 8, 34, 0.06);
   --space-2: 10px;
   --space-3: 16px;
   --app-max-width: 480px;
