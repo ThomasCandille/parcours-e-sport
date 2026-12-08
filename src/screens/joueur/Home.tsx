@@ -1,4 +1,4 @@
-import { Hand, Square, SquareCheck } from 'lucide-react'
+import { Square, SquareCheck } from 'lucide-react'
 import { Badge, Card, DomainLabel, Locked, Page, Section } from '../../components/ui'
 import { DOMAIN_ORDER } from '../../config/domains'
 import { getPractitioner } from '../../data/practitioners'
@@ -24,7 +24,7 @@ export function Home() {
   const doneCount = program.filter((g) => doneToday.has(g.id)).length
 
   return (
-    <Page title={<>Salut {userName} <Hand /></>} subtitle="Ton parcours du jour">
+    <Page title={`Salut ${userName}`} subtitle="Ton parcours du jour">
       {lastCheckup ? (
         <Section title="Mon bilan" action={<button className="link" onClick={() => navigate('/bilan')}>Détails</button>}>
           <CheckupResult checkup={lastCheckup} previous={checkups.at(-2)} />

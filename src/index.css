@@ -21,7 +21,7 @@ h1, h2, h3, p { margin: 0; }
 .lucide { stroke-linecap: square; stroke-linejoin: miter; }
 /* espace entre l'icône et le texte qui suit ; pas d'espace pour les icônes seules */
 .lucide { margin-right: .3em; }
-.nav-icon .lucide, .icon-btn .lucide, .locked-icon .lucide, .star .lucide, .glass .lucide, .big .lucide { margin-right: 0; }
+.nav-icon .lucide, .locked-icon .lucide, .star .lucide, .glass .lucide, .big .lucide { margin-right: 0; }
 
 /* Coque de l'app */
 .app { max-width: var(--app-max-width); margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: var(--color-bg); }
@@ -57,7 +57,6 @@ h1, h2, h3, p { margin: 0; }
 .page-header { display: flex; align-items: flex-start; gap: var(--space-2); }
 .page-title { flex: 1; min-width: 0; }
 .page-title h1 { font-size: clamp(.95rem, 4.9vw, 1.25rem); hyphens: auto; overflow-wrap: break-word; font-weight: 800; text-transform: uppercase; line-height: 1.15; }
-.icon-btn { display: grid; place-items: center; border: 0; background: var(--color-surface); border-radius: 0; width: 36px; height: 36px; flex-shrink: 0; box-shadow: var(--shadow); }
 .section { display: flex; flex-direction: column; gap: var(--space-2); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; }
 .section-head h2 { font-size: 1.05rem; font-weight: 700; }
@@ -214,3 +213,12 @@ textarea { min-height: 80px; resize: vertical; }
 .badge, .avatar[class*='tier-'], .btn-small, .plan-usage > div { --cut: 6px; }
 /* le contour de focus est rogné par la coupe : on le met à l'intérieur */
 .btn:focus-visible, .plan-hero-cta:focus-visible, .memory-btn:focus-visible, .reaction-pad:focus-visible { outline-offset: -4px; }
+
+/* Fenêtre de confirmation */
+.dialog { border: 0; padding: 0; width: min(400px, calc(100vw - 32px)); background: none; color: var(--color-text); }
+/* la coupe est sur la boîte intérieure : sur le <dialog>, elle masquerait aussi le fond assombri */
+.dialog-box { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); background: var(--color-surface);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.dialog h2 { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; }
+.dialog::backdrop { background: rgba(20, 8, 34, .6); }
+.dialog-actions { display: flex; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-2); }
