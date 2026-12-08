@@ -29,6 +29,7 @@
   --color-primary-text: #23796b; /* cyan foncé : lisible en texte sur fond clair */
   --color-primary-light: var(--color-cyan);
   --color-primary-soft: #e3f3f0;
+  --color-orange-soft: #fff4d1;
   --color-primary-contrast: var(--color-ink); /* texte sur fond cyan ou orange */
   --color-accent: var(--color-orange);
 

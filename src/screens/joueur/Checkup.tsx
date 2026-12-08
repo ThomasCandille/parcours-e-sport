@@ -46,13 +46,13 @@ export function CheckupResult({ checkup, previous }: { checkup: Checkup; previou
           return (
             <div key={d} className="score-line">
               <span><DomainLabel domain={d} /></span>
-              <div className="progress"><div style={{ width: `${Math.max(4, v)}%` }} /></div>
+              <div className={v < 50 ? 'progress low' : 'progress'}><div style={{ width: `${Math.max(4, v)}%` }} /></div>
               <strong>{v}{delta !== 0 && <small className={delta > 0 ? 'up' : 'down'}> {delta > 0 ? '+' : ''}{delta}</small>}</strong>
             </div>
           )
         })}
       </Card>
-      <Card className="highlight" onClick={() => navigate(`/${prio}`)}>
+      <Card className="highlight accent" onClick={() => navigate(`/${prio}`)}>
         <strong>Ta priorité : {DOMAINS[prio].label}</strong>
         <p className="muted">Commence par « {gamesOf(prio)[0].title} », puis fais un exercice de ce domaine chaque jour.</p>
         <Badge tone="primary">Y aller →</Badge>

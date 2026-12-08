@@ -43,7 +43,7 @@ export function ResultAnalysis({ game }: { game: GameMeta }) {
       </Card>
 
       {ins.tips.length > 0 && (
-        <Card className="highlight">
+        <Card className="highlight accent">
           <h3 className="card-title"><Lightbulb /> Pour progresser</h3>
           {ins.tips.map((tip) => <p key={tip}>{tip}</p>)}
         </Card>

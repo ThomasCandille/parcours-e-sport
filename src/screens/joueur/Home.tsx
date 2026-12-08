@@ -41,7 +41,7 @@ export function Home() {
         <div className="progress"><div style={{ width: `${(doneCount / program.length) * 100}%` }} /></div>
         <div className="checklist">
           {program.map((g) => (
-            <Card key={g.id} onClick={() => navigate(`/${g.domain}/${g.id}`)}>
+            <Card key={g.id} className={doneToday.has(g.id) ? 'done' : ''} onClick={() => navigate(`/${g.domain}/${g.id}`)}>
               <div className="row-between">
                 <span>{doneToday.has(g.id) ? <SquareCheck /> : <Square />} {g.title}</span>
                 <Badge><DomainLabel domain={g.domain} /></Badge>
