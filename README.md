@@ -27,7 +27,7 @@ Application freemium de santé préventive et de préparation à la performance 
 
 | Rôle | Écrans |
 | --- | --- |
-| Joueur | Accueil (formule, bilan, programme du jour), Exercices (5 domaines), RDV (prévention incluse + annuaire), Ma formule |
+| Joueur | Accueil (bilan, programme du jour), Exercices (5 domaines), RDV (prévention incluse + annuaire), Ma formule |
 | Coach | Tableau de bord d'équipe, planning (exercices collectifs), Pack équipe |
 
 Le rôle se change dans la barre du haut. La formule (Découverte / Pro / Élite) se change dans **Ma formule** pour simuler le contenu débloqué.

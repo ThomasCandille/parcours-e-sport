@@ -1,4 +1,3 @@
-import { PlanSummary } from '../../components/PlanSummary'
 import { Badge, Card, Locked, Page, Section } from '../../components/ui'
 import { DOMAIN_ORDER, DOMAINS } from '../../config/domains'
 import { getPractitioner } from '../../data/practitioners'
@@ -25,8 +24,6 @@ export function Home() {
 
   return (
     <Page title={`Salut ${userName} 👋`} subtitle="Ton parcours du jour">
-      <PlanSummary compact />
-
       {lastCheckup ? (
         <Section title="Mon bilan" action={<button className="link" onClick={() => navigate('/bilan')}>Détails</button>}>
           <CheckupResult checkup={lastCheckup} previous={checkups.at(-2)} />
