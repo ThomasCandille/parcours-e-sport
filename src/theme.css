@@ -29,6 +29,7 @@
   --color-primary-text: #23796b; /* cyan foncé : lisible en texte sur fond clair */
   --color-primary-light: var(--color-cyan);
   --color-primary-soft: #e3f3f0;
+  --color-orange-soft: #fff4d1;
   --color-primary-contrast: var(--color-ink); /* texte sur fond cyan ou orange */
   --color-accent: var(--color-orange);
 
@@ -45,8 +46,10 @@
   --color-tier-pro: var(--color-cyan);
   --color-tier-elite: var(--color-orange);
 
-  --radius: 14px;
-  --radius-sm: 10px;
+  /* Formes : angles droits, coins coupés à 45° (comme les formes de la charte) */
+  --radius: 0;
+  --radius-sm: 0;
+  --cut: 12px;
   --shadow: 0 1px 2px rgba(20, 8, 34, 0.06);
   --space-2: 10px;
   --space-3: 16px;

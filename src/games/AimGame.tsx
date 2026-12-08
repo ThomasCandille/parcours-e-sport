@@ -1,3 +1,4 @@
+import { Target, Timer } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { GameProps } from './types'
 
@@ -49,8 +50,8 @@ export default function AimGame({ onFinish }: GameProps) {
     <div className="game">
       {!running && <p className="muted">Touche le plus de cibles possible en 20 secondes. Évite de toucher à côté.</p>}
       <div className="game-hud">
-        <span>⏱ {left} s</span>
-        <span>🎯 {hits}</span>
+        <span><Timer /> {left} s</span>
+        <span><Target /> {hits}</span>
         <span className="muted">raté {misses}</span>
       </div>
       <div

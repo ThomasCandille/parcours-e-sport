@@ -1,3 +1,4 @@
+import { CircleCheck, Star } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Badge, Card, Empty, Page, Section } from '../../components/ui'
 import { visitQuota } from '../../config/visits'
@@ -42,7 +43,7 @@ export function Directory({ initial, includedOnly = false }: { initial?: string;
           <Card key={p.id} onClick={() => navigate(`/rdv/praticien/${p.id}`)}>
             <div className="row-between">
               <h3 className="card-title">{p.name}</h3>
-              <span className="muted">★ {p.rating.toFixed(1)}</span>
+              <span className="muted"><Star /> {p.rating.toFixed(1)}</span>
             </div>
             <p className="muted">{p.specialty} · {p.city}</p>
             <div className="chips small">
@@ -84,7 +85,7 @@ export function PractitionerDetail({ id }: { id: string }) {
 
   if (confirmed)
     return (
-      <Page title="Rendez-vous confirmé ✓" backTo="/rdv">
+      <Page title={<>Rendez-vous confirmé <CircleCheck /></>} backTo="/rdv">
         <Card>
           <strong>{p.name}</strong>
           <p className="muted">{p.specialty}</p>
@@ -109,7 +110,7 @@ export function PractitionerDetail({ id }: { id: string }) {
       <Card>
         <p>{p.bio}</p>
         <div className="chips small">{p.focus.map((f) => <Badge key={f}>{f}</Badge>)}</div>
-        <p className="muted">★ {p.rating.toFixed(1)}</p>
+        <p className="muted"><Star /> {p.rating.toFixed(1)}</p>
       </Card>
 
       {eligible ? (

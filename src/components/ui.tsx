@@ -1,17 +1,19 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { ArrowLeft, Lock } from 'lucide-react'
+import { DOMAINS, type Domain } from '../config/domains'
 import { FEATURES, PLANS, type FeatureId } from '../config/plans'
 import { useStore } from '../store/AppStore'
 import { back, navigate } from '../store/router'
 
-export function Page({ title, subtitle, backTo, action, children }: { title: string; subtitle?: string; backTo?: string; action?: ReactNode; children: ReactNode }) {
+export function Page({ title, subtitle, backTo, action, children }: { title: ReactNode; subtitle?: string; backTo?: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section className="page">
+      {backTo && (
+        <button className="btn btn-ghost btn-small" onClick={() => back(backTo)}>
+          <ArrowLeft /> Retour
+        </button>
+      )}
       <header className="page-header">
-        {backTo && (
-          <button className="icon-btn" aria-label="Retour" onClick={() => back(backTo)}>
-            ←
-          </button>
-        )}
         <div className="page-title">
           <h1>{title}</h1>
           {subtitle && <p className="muted">{subtitle}</p>}
@@ -69,7 +71,7 @@ export function Locked({ feature, children }: { feature: FeatureId; children: Re
   return (
     <div className="locked">
       <span className="locked-icon" aria-hidden>
-        🔒
+        <Lock />
       </span>
       <div>
         <strong>{f.label}</strong>
@@ -85,9 +87,39 @@ export function Locked({ feature, children }: { feature: FeatureId; children: Re
 export function TierBadge({ feature }: { feature: FeatureId }) {
   const { hasFeature } = useStore()
   if (hasFeature(feature)) return null
-  return <Badge tone="warning">🔒 {PLANS[FEATURES[feature].tier].label}</Badge>
+  return <Badge tone="warning"><Lock /> {PLANS[FEATURES[feature].tier].label}</Badge>
 }
 
 export function Empty({ children }: { children: ReactNode }) {
   return <p className="empty">{children}</p>
+}
+
+/** Icône + nom d'un domaine. */
+export function DomainLabel({ domain }: { domain: Domain }) {
+  const { icon: Icon, label } = DOMAINS[domain]
+  return <><Icon /> {label}</>
+}
+
+/** Fenêtre de confirmation (dialog natif : focus piégé, Échap = annuler). */
+export function ConfirmDialog({ open, title, children, confirmLabel = 'Confirmer', onConfirm, onCancel }: {
+  open: boolean; title: string; children?: ReactNode; confirmLabel?: string; onConfirm: () => void; onCancel: () => void
+}) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current
+    if (open && !d?.open) d?.showModal()
+    if (!open && d?.open) d.close()
+  }, [open])
+  return (
+    <dialog ref={ref} className="dialog" onClose={onCancel} aria-labelledby="dialog-title">
+      <div className="dialog-box">
+        <h2 id="dialog-title">{title}</h2>
+        {children}
+        <div className="dialog-actions">
+          <button className="btn btn-ghost" onClick={onCancel}>Annuler</button>
+          <button className="btn" onClick={onConfirm}>{confirmLabel}</button>
+        </div>
+      </div>
+    </dialog>
+  )
 }

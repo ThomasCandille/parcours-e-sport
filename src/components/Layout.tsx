@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { CalendarDays, ClipboardList, Dumbbell, House, Star, Stethoscope, Users, type LucideIcon } from 'lucide-react'
 import { DOMAIN_ORDER } from '../config/domains'
+import { Logo } from './Logo'
 import { PLANS } from '../config/plans'
 import { useStore } from '../store/AppStore'
 import { navigate } from '../store/router'
@@ -8,22 +10,22 @@ import { ROLE_LABELS, type Role } from '../store/types'
 export interface NavItem {
   path: string
   label: string
-  icon: string
+  icon: LucideIcon
   /** autres sections qui activent cet onglet */
   match?: string[]
 }
 
 export const NAV: Record<Role, NavItem[]> = {
   joueur: [
-    { path: 'accueil', label: 'Accueil', icon: '⌂', match: ['bilan'] },
-    { path: 'exercices', label: 'Exercices', icon: '⚡', match: DOMAIN_ORDER },
-    { path: 'rdv', label: 'RDV', icon: '♥' },
-    { path: 'profil', label: 'Ma formule', icon: '★' },
+    { path: 'accueil', label: 'Accueil', icon: House, match: ['bilan'] },
+    { path: 'exercices', label: 'Exercices', icon: Dumbbell, match: DOMAIN_ORDER },
+    { path: 'rdv', label: 'RDV', icon: Stethoscope },
+    { path: 'profil', label: 'Ma formule', icon: Star },
   ],
   manager: [
-    { path: 'equipe', label: 'Équipe', icon: '◉' },
-    { path: 'planning', label: 'Planning', icon: '▦' },
-    { path: 'profil', label: 'Pack équipe', icon: '☰' },
+    { path: 'equipe', label: 'Équipe', icon: Users },
+    { path: 'planning', label: 'Planning', icon: CalendarDays },
+    { path: 'profil', label: 'Pack équipe', icon: ClipboardList },
   ],
 }
 
@@ -34,8 +36,9 @@ export function Layout({ section, children }: { section: string; children: React
   return (
     <div className="app">
       <header className="topbar">
-        <button className="brand" onClick={() => navigate(items[0].path)}>
-          Parcours <span>E-sport</span>
+        <button className="brand" aria-label="Parcours E-sport, accueil" onClick={() => navigate(items[0].path)}>
+          <Logo size={30} />
+          <span>Parcours <span>E-sport</span></span>
         </button>
         <select
           className="role-select"
@@ -64,7 +67,7 @@ export function Layout({ section, children }: { section: string; children: React
         {items.map((it) => (
           <button key={it.path} className={section === it.path || it.match?.includes(section) ? 'nav-item active' : 'nav-item'} onClick={() => navigate(it.path)}>
             <span className="nav-icon" aria-hidden>
-              {it.icon}
+              <it.icon />
             </span>
             {it.label}
           </button>

@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { PLANS, TIER_ORDER } from '../config/plans'
 import { GAMES } from '../games/registry'
 import { useVisitQuota } from '../screens/joueur/Booking'
@@ -28,7 +29,7 @@ export function PlanSummary({ onUpgrade }: { onUpgrade?: () => void }) {
         <div><strong>{quota.total ? `${quota.total - quota.used}/${quota.total}` : '–'}</strong><span>RDV inclus</span></div>
         <div><strong>{hasFeature('checkup.monthly') ? 'Mensuel' : lastCheckup ? 'Fait' : 'À faire'}</strong><span>bilan</span></div>
       </div>
-      <ul className="plan-items">{plan.items.map((i) => <li key={i}>✓ {i}</li>)}</ul>
+      <ul className="plan-items">{plan.items.map((i) => <li key={i}><Check /> {i}</li>)}</ul>
       {next && (
         <button className="plan-hero-cta" onClick={onUpgrade ?? (() => navigate('/profil'))}>
           Passer en {PLANS[next].label} · {PLANS[next].price} →
