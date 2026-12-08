@@ -17,6 +17,9 @@ h1, h2, h3, p { margin: 0; }
 /* Icônes (lucide) : noires, à la taille du texte. Sur fond sombre, elles prennent la couleur du texte. */
 .lucide { width: 1.1em; height: 1.1em; vertical-align: -0.18em; flex-shrink: 0; color: var(--color-ink); }
 .plan-hero .lucide { color: inherit; }
+/* espace entre l'icône et le texte qui suit ; pas d'espace pour les icônes seules */
+.lucide { margin-right: .3em; }
+.nav-icon .lucide, .icon-btn .lucide, .locked-icon .lucide, .star .lucide, .glass .lucide, .big .lucide { margin-right: 0; }
 
 /* Coque de l'app */
 .app { max-width: var(--app-max-width); margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: var(--color-bg); }
