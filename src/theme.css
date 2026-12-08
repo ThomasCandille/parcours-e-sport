@@ -4,9 +4,6 @@
  * Police : Syne (Google Fonts, chargée dans index.html).
  */
 :root {
-  /* Taille de base : toutes les tailles en rem en découlent (16px par défaut du navigateur) */
-  --text-base: 18px;
-  --text-weight: 500;
   --font: 'Syne', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Charte */
