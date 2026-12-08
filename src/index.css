@@ -14,6 +14,10 @@ button { cursor: pointer; }
 button:disabled { cursor: default; opacity: 0.6; }
 h1, h2, h3, p { margin: 0; }
 
+/* Icônes (lucide) : noires, à la taille du texte. Sur fond sombre, elles prennent la couleur du texte. */
+.lucide { width: 1.1em; height: 1.1em; vertical-align: -0.18em; flex-shrink: 0; color: var(--color-ink); }
+.plan-hero .lucide { color: inherit; }
+
 /* Coque de l'app */
 .app { max-width: var(--app-max-width); margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: var(--color-bg); }
 .topbar {
@@ -35,7 +39,8 @@ h1, h2, h3, p { margin: 0; }
   padding-bottom: env(safe-area-inset-bottom); z-index: 10;
 }
 .nav-item { background: none; border: 0; padding: 8px 2px 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .72rem; color: var(--color-muted); }
-.nav-icon { font-size: 1.2rem; line-height: 1; }
+.nav-icon { font-size: 1.3rem; line-height: 1; }
+.nav-item.active .lucide { stroke-width: 2.6; }
 .nav-item.active { color: var(--color-primary-text); font-weight: 700; }
 
 /* Pages */
@@ -43,7 +48,7 @@ h1, h2, h3, p { margin: 0; }
 .page-header { display: flex; align-items: flex-start; gap: var(--space-2); }
 .page-title { flex: 1; min-width: 0; }
 .page-title h1 { font-size: clamp(.95rem, 4.9vw, 1.25rem); hyphens: auto; overflow-wrap: break-word; font-weight: 800; text-transform: uppercase; line-height: 1.15; }
-.icon-btn { border: 0; background: var(--color-surface); border-radius: 999px; width: 36px; height: 36px; flex-shrink: 0; box-shadow: var(--shadow); }
+.icon-btn { display: grid; place-items: center; border: 0; background: var(--color-surface); border-radius: 999px; width: 36px; height: 36px; flex-shrink: 0; box-shadow: var(--shadow); }
 .section { display: flex; flex-direction: column; gap: var(--space-2); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; }
 .section-head h2 { font-size: 1.05rem; font-weight: 700; }
@@ -77,7 +82,8 @@ textarea { min-height: 80px; resize: vertical; }
 .toggle { flex-direction: row; align-items: center; gap: 8px; color: var(--color-text); }
 .rating { display: flex; gap: 4px; }
 .star { background: none; border: 0; font-size: 1.6rem; color: var(--color-border); padding: 0; }
-.star.on { color: var(--color-accent); }
+.star .lucide { color: var(--color-border); }
+.star.on .lucide { color: var(--color-ink); fill: currentColor; }
 
 /* Badges, chips, onglets */
 .badge { display: inline-block; font-size: .74rem; padding: 3px 8px; border-radius: 999px; background: var(--color-chip); color: var(--color-text); align-self: flex-start; white-space: nowrap; }
@@ -123,6 +129,7 @@ textarea { min-height: 80px; resize: vertical; }
 .water { display: flex; gap: 4px; flex-wrap: wrap; }
 .glass { border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-sm); width: 34px; height: 34px; padding: 0; filter: grayscale(1); opacity: .5; }
 .glass.full { filter: none; opacity: 1; background: var(--color-primary-soft); }
+.glass.full .lucide { fill: currentColor; }
 
 /* Mini-jeux */
 .game { display: flex; flex-direction: column; gap: var(--space-2); align-items: stretch; text-align: center; }

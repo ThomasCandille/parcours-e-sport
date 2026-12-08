@@ -1,3 +1,4 @@
+import { Timer } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GameProps } from './types'
 
@@ -91,7 +92,7 @@ export default function CalloutQuiz({ onFinish }: GameProps) {
     <div className="game">
       <div className="game-hud">
         <span>{i + 1} / {COUNT}</span>
-        <span>⏱ {t} s</span>
+        <span><Timer /> {t} s</span>
         <span>{score} pts</span>
       </div>
       <div className="situation">{q.situation}</div>

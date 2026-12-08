@@ -1,4 +1,5 @@
-import { Badge, Card, Page, Section } from '../../components/ui'
+import { Check, Lightbulb, Lock } from 'lucide-react'
+import { Badge, Card, DomainLabel, Page, Section } from '../../components/ui'
 import { DOMAIN_ORDER, DOMAINS, type Domain } from '../../config/domains'
 import { PLANS } from '../../config/plans'
 import { POSTURE_TIPS } from '../../data/content'
@@ -26,10 +27,10 @@ export function DomainScreen({ domain }: { domain: Domain }) {
   const spec = SPECIALIST[domain]
 
   return (
-    <Page title={`${d.icon} ${d.label}`} subtitle={d.subtitle} backTo="/exercices">
+    <Page title={<DomainLabel domain={domain} />} subtitle={d.subtitle} backTo="/exercices">
       <Card className="highlight">
         <strong>Objectif du jour</strong>
-        <p>{count >= goal ? '✓ Objectif atteint, bravo !' : `${count} / ${goal} exercices réalisés aujourd’hui`}</p>
+        <p>{count >= goal ? <><Check /> Objectif atteint, bravo !</> : `${count} / ${goal} exercices réalisés aujourd’hui`}</p>
         <div className="progress"><div style={{ width: `${Math.min(100, (count / goal) * 100)}%` }} /></div>
       </Card>
 
@@ -41,8 +42,8 @@ export function DomainScreen({ domain }: { domain: Domain }) {
             return (
               <Card key={g.id} onClick={() => navigate(`/${domain}/${g.id}`)} className={open ? '' : 'card-locked'}>
                 <div className="row-between">
-                  <h3 className="card-title">{doneToday.has(g.id) ? '✓ ' : ''}{g.title}</h3>
-                  {!open && <Badge tone="warning">🔒 {PLANS.pro.label}</Badge>}
+                  <h3 className="card-title">{doneToday.has(g.id) && <Check />} {g.title}</h3>
+                  {!open && <Badge tone="warning"><Lock /> {PLANS.pro.label}</Badge>}
                 </div>
                 <p className="muted">{g.description}</p>
                 {last && <p className="small">Dernier : {last.score} {g.unit}</p>}
@@ -62,7 +63,7 @@ export function DomainScreen({ domain }: { domain: Domain }) {
           <Badge tone="primary">Prendre RDV →</Badge>
         </Card>
       )}
-      <p className="muted small">💡 {d.tip}</p>
+      <p className="muted small"><Lightbulb /> {d.tip}</p>
     </Page>
   )
 }
@@ -91,7 +92,7 @@ export function ExercisesHub() {
           return (
             <Card key={id} onClick={() => navigate(`/${id}`)}>
               <div className="row-between">
-                <h3 className="card-title">{d.icon} {d.label}</h3>
+                <h3 className="card-title"><DomainLabel domain={id} /></h3>
                 {last && <Badge tone={last.scores[id] < 50 ? 'warning' : 'success'}>Bilan {last.scores[id]}/100</Badge>}
               </div>
               <p className="muted">{d.subtitle}</p>

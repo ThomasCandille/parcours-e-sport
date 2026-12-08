@@ -1,3 +1,4 @@
+import { MessageCircle, Moon, Zap } from 'lucide-react'
 import { Badge, Card, Page, Section } from '../../components/ui'
 import { getPractitioner } from '../../data/practitioners'
 import { TEAM, TEAM_NAME, type TeamPlayer } from '../../data/team'
@@ -50,9 +51,9 @@ export function Team() {
               </div>
               <p className="muted">{p.role}</p>
               <div className="mini-stats">
-                <span>😴 {p.sleepAvg ? `${p.sleepAvg} h` : '–'}</span>
-                <span>⚡ {p.reactionAvg ? `${p.reactionAvg} ms` : '–'}</span>
-                <span>◎ {p.commScore ? `${p.commScore}/100` : '–'}</span>
+                <span><Moon /> {p.sleepAvg ? `${p.sleepAvg} h` : '–'}</span>
+                <span><Zap /> {p.reactionAvg ? `${p.reactionAvg} ms` : '–'}</span>
+                <span><MessageCircle /> {p.commScore ? `${p.commScore}/100` : '–'}</span>
               </div>
               <p className="small">{p.note}</p>
             </Card>

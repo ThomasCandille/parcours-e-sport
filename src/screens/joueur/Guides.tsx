@@ -1,3 +1,4 @@
+import { Star, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Card, Empty, Locked, Section } from '../../components/ui'
 import { SLEEP_TIPS, type Guide } from '../../data/content'
@@ -42,7 +43,7 @@ export function SleepJournal() {
         <label>Qualité
           <div className="rating">
             {[1, 2, 3, 4, 5].map((q) => (
-              <button key={q} className={q <= quality ? 'star on' : 'star'} onClick={() => setQuality(q)} aria-label={`${q} sur 5`}>★</button>
+              <button key={q} className={q <= quality ? 'star on' : 'star'} onClick={() => setQuality(q)} aria-label={`${q} sur 5`}><Star /></button>
             ))}
           </div>
         </label>
@@ -59,7 +60,7 @@ export function SleepJournal() {
             <div className="bars">
               {last7.map((l) => <div key={l.date} className="bar" style={{ height: `${Math.min(100, (sleepHours(l) / 10) * 100)}%` }} title={`${l.date} : ${sleepHours(l).toFixed(1)} h`} />)}
             </div>
-            {avg < 7 && <p className="warning">⚠ Moins de 7 h en moyenne : risque de baisse de concentration et de réflexes.</p>}
+            {avg < 7 && <p className="warning"><TriangleAlert /> Moins de 7 h en moyenne : risque de baisse de concentration et de réflexes.</p>}
           </>
         )}
       </Section>

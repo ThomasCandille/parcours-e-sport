@@ -1,3 +1,4 @@
+import { CircleCheck } from 'lucide-react'
 import { useEffect, useState, type ComponentType } from 'react'
 import type { GameProps } from './types'
 
@@ -72,7 +73,7 @@ export function makeRoutine(steps: Step[]): ComponentType<GameProps> {
     if (!running)
       return (
         <div className="game">
-          <p className="big">✓</p>
+          <p className="big"><CircleCheck /></p>
           <p>Routine terminée en {fmt(doneSecs)}. Bien joué !</p>
           <button className="btn" onClick={start}>Refaire</button>
         </div>

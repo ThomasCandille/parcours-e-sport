@@ -1,3 +1,4 @@
+import { Lightbulb } from 'lucide-react'
 import { ANALYZERS, KIND_ANALYZERS, regularityLabel, trend } from '../games/analysis'
 import type { GameMeta } from '../games/registry'
 import { todayKey, useStore } from '../store/AppStore'
@@ -43,7 +44,7 @@ export function ResultAnalysis({ game }: { game: GameMeta }) {
 
       {ins.tips.length > 0 && (
         <Card className="highlight">
-          <h3 className="card-title">💡 Pour progresser</h3>
+          <h3 className="card-title"><Lightbulb /> Pour progresser</h3>
           {ins.tips.map((tip) => <p key={tip}>{tip}</p>)}
         </Card>
       )}

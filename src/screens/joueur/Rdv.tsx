@@ -1,3 +1,4 @@
+import { Lock } from 'lucide-react'
 import { Badge, Card, Page, Section } from '../../components/ui'
 import { PLANS } from '../../config/plans'
 import { useStore } from '../../store/AppStore'
@@ -14,7 +15,7 @@ export function IncludedVisitsCard() {
       <Card className="card-locked" onClick={() => navigate('/profil')}>
         <strong>RDV de prévention inclus</strong>
         <p className="muted">Avec {PLANS.pro.label} ({PLANS.pro.price}) : 1 RDV en visio au choix. Avec {PLANS.elite.label} ({PLANS.elite.price}) : kiné, psy et diététicien chaque trimestre.</p>
-        <Badge tone="warning">🔒 Voir les formules</Badge>
+        <Badge tone="warning"><Lock /> Voir les formules</Badge>
       </Card>
     )
 

@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react'
 import { useState, type ComponentType } from 'react'
 import type { GameProps } from './types'
 
@@ -59,7 +60,7 @@ export function makeQuiz(questions: QuizQuestion[]): ComponentType<GameProps> {
         </div>
         {picked !== null && (
           <>
-            <p className="feedback-text">{picked === q.answer ? '✓ ' : '✗ '}{q.why}</p>
+            <p className="feedback-text">{picked === q.answer ? <Check /> : <X />} {q.why}</p>
             <button className="btn" onClick={next}>Suivant</button>
           </>
         )}

@@ -1,3 +1,4 @@
+import { Check, Timer } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { GameProps } from './types'
 
@@ -61,9 +62,9 @@ export default function StroopGame({ onFinish }: GameProps) {
   return (
     <div className="game">
       <div className="game-hud">
-        <span>⏱ {left} s</span>
+        <span><Timer /> {left} s</span>
         <span>{flash}</span>
-        <span>✓ {hits}</span>
+        <span><Check /> {hits}</span>
       </div>
       {running ? (
         <>

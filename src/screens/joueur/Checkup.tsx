@@ -1,5 +1,6 @@
+import { CircleCheck } from 'lucide-react'
 import { useState } from 'react'
-import { Badge, Card, Locked, Page, Section } from '../../components/ui'
+import { Badge, Card, DomainLabel, Locked, Page, Section } from '../../components/ui'
 import { DOMAIN_ORDER, DOMAINS, type Domain } from '../../config/domains'
 import { gamesOf } from '../../games/registry'
 import { useStore } from '../../store/AppStore'
@@ -44,7 +45,7 @@ export function CheckupResult({ checkup, previous }: { checkup: Checkup; previou
           const delta = previous ? v - previous.scores[d] : 0
           return (
             <div key={d} className="score-line">
-              <span>{DOMAINS[d].icon} {DOMAINS[d].label}</span>
+              <span><DomainLabel domain={d} /></span>
               <div className="progress"><div style={{ width: `${Math.max(4, v)}%` }} /></div>
               <strong>{v}{delta !== 0 && <small className={delta > 0 ? 'up' : 'down'}> {delta > 0 ? '+' : ''}{delta}</small>}</strong>
             </div>
@@ -89,7 +90,7 @@ export function CheckupScreen() {
   const i = answers.length
   if (i >= QUESTIONS.length) {
     return (
-      <Page title="Bilan terminé ✓" backTo="/accueil">
+      <Page title={<>Bilan terminé <CircleCheck /></>} backTo="/accueil">
         <CheckupResult checkup={{ date: '', scores: scoreCheckup(answers) }} previous={last} />
         <button className="btn btn-block" onClick={() => { addCheckup(scoreCheckup(answers)); setRetake(false) }}>Enregistrer mon bilan</button>
       </Page>

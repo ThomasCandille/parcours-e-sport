@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CalendarDays, ClipboardList, Dumbbell, House, Star, Stethoscope, Users, type LucideIcon } from 'lucide-react'
 import { DOMAIN_ORDER } from '../config/domains'
 import { PLANS } from '../config/plans'
 import { useStore } from '../store/AppStore'
@@ -8,22 +9,22 @@ import { ROLE_LABELS, type Role } from '../store/types'
 export interface NavItem {
   path: string
   label: string
-  icon: string
+  icon: LucideIcon
   /** autres sections qui activent cet onglet */
   match?: string[]
 }
 
 export const NAV: Record<Role, NavItem[]> = {
   joueur: [
-    { path: 'accueil', label: 'Accueil', icon: '⌂', match: ['bilan'] },
-    { path: 'exercices', label: 'Exercices', icon: '⚡', match: DOMAIN_ORDER },
-    { path: 'rdv', label: 'RDV', icon: '♥' },
-    { path: 'profil', label: 'Ma formule', icon: '★' },
+    { path: 'accueil', label: 'Accueil', icon: House, match: ['bilan'] },
+    { path: 'exercices', label: 'Exercices', icon: Dumbbell, match: DOMAIN_ORDER },
+    { path: 'rdv', label: 'RDV', icon: Stethoscope },
+    { path: 'profil', label: 'Ma formule', icon: Star },
   ],
   manager: [
-    { path: 'equipe', label: 'Équipe', icon: '◉' },
-    { path: 'planning', label: 'Planning', icon: '▦' },
-    { path: 'profil', label: 'Pack équipe', icon: '☰' },
+    { path: 'equipe', label: 'Équipe', icon: Users },
+    { path: 'planning', label: 'Planning', icon: CalendarDays },
+    { path: 'profil', label: 'Pack équipe', icon: ClipboardList },
   ],
 }
 
@@ -64,7 +65,7 @@ export function Layout({ section, children }: { section: string; children: React
         {items.map((it) => (
           <button key={it.path} className={section === it.path || it.match?.includes(section) ? 'nav-item active' : 'nav-item'} onClick={() => navigate(it.path)}>
             <span className="nav-icon" aria-hidden>
-              {it.icon}
+              <it.icon />
             </span>
             {it.label}
           </button>

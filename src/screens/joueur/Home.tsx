@@ -1,5 +1,6 @@
-import { Badge, Card, Locked, Page, Section } from '../../components/ui'
-import { DOMAIN_ORDER, DOMAINS } from '../../config/domains'
+import { Hand, Square, SquareCheck } from 'lucide-react'
+import { Badge, Card, DomainLabel, Locked, Page, Section } from '../../components/ui'
+import { DOMAIN_ORDER } from '../../config/domains'
 import { getPractitioner } from '../../data/practitioners'
 import { GAMES, gamesOf } from '../../games/registry'
 import { todayKey, useStore } from '../../store/AppStore'
@@ -23,7 +24,7 @@ export function Home() {
   const doneCount = program.filter((g) => doneToday.has(g.id)).length
 
   return (
-    <Page title={`Salut ${userName} 👋`} subtitle="Ton parcours du jour">
+    <Page title={<>Salut {userName} <Hand /></>} subtitle="Ton parcours du jour">
       {lastCheckup ? (
         <Section title="Mon bilan" action={<button className="link" onClick={() => navigate('/bilan')}>Détails</button>}>
           <CheckupResult checkup={lastCheckup} previous={checkups.at(-2)} />
@@ -42,8 +43,8 @@ export function Home() {
           {program.map((g) => (
             <Card key={g.id} onClick={() => navigate(`/${g.domain}/${g.id}`)}>
               <div className="row-between">
-                <span>{doneToday.has(g.id) ? '✓' : '☐'} {g.title}</span>
-                <Badge>{DOMAINS[g.domain].icon} {DOMAINS[g.domain].label}</Badge>
+                <span>{doneToday.has(g.id) ? <SquareCheck /> : <Square />} {g.title}</span>
+                <Badge><DomainLabel domain={g.domain} /></Badge>
               </div>
             </Card>
           ))}

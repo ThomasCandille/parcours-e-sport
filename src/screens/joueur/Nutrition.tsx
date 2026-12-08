@@ -1,3 +1,4 @@
+import { Check, Droplet } from 'lucide-react'
 import { Card, Locked, Section } from '../../components/ui'
 import { NUTRITION_GUIDES, PERSONAL_PLAN } from '../../data/content'
 import { todayKey, useStore } from '../../store/AppStore'
@@ -13,10 +14,10 @@ export function NutritionTools() {
       <Card title="Hydratation du jour">
         <div className="water">
           {Array.from({ length: 8 }, (_, i) => (
-            <button key={i} className={i < water ? 'glass full' : 'glass'} aria-label={`${i + 1} verres`} onClick={() => setHydration(today, i + 1 === water ? i : i + 1)}>💧</button>
+            <button key={i} className={i < water ? 'glass full' : 'glass'} aria-label={`${i + 1} verres`} onClick={() => setHydration(today, i + 1 === water ? i : i + 1)}><Droplet /></button>
           ))}
         </div>
-        <p className="muted">{water} / 8 verres{water >= 8 ? ' · objectif atteint ✓' : ''}</p>
+        <p className="muted">{water} / 8 verres{water >= 8 && <> · objectif atteint <Check /></>}</p>
       </Card>
 
       <Section title="Guides selon ton rythme"><GuideList guides={NUTRITION_GUIDES} /></Section>
