@@ -45,8 +45,10 @@
   --color-tier-pro: var(--color-cyan);
   --color-tier-elite: var(--color-orange);
 
-  --radius: 14px;
-  --radius-sm: 10px;
+  /* Formes : angles droits, coins coupés à 45° (comme les formes de la charte) */
+  --radius: 0;
+  --radius-sm: 0;
+  --cut: 12px;
   --shadow: 0 1px 2px rgba(20, 8, 34, 0.06);
   --space-2: 10px;
   --space-3: 16px;
