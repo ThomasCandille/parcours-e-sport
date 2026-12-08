@@ -1,0 +1,40 @@
+/*
+ * Thème de l'application.
+ * Toute la charte graphique passe par ces variables : pour appliquer le style final,
+ * il suffit de modifier les valeurs ci-dessous (couleurs, police, arrondis…).
+ */
+:root {
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-chip: #eef0f3;
+
+  --color-header: #1f2937;
+  --color-header-text: #ffffff;
+  --color-arena: #1f2937;
+
+  --color-primary: #2563eb;
+  --color-primary-light: #93c5fd;
+  --color-primary-soft: #e8efff;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #f59e0b;
+
+  --color-success: #16a34a;
+  --color-success-bg: #e7f6ec;
+  --color-warning: #d97706;
+  --color-warning-text: #92400e;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fde8e8;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --space-2: 10px;
+  --space-3: 16px;
+  --app-max-width: 480px;
+}

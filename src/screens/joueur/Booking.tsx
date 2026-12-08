@@ -1,0 +1,151 @@
+import { useMemo, useState } from 'react'
+import { Badge, Card, Empty, Page, Section } from '../../components/ui'
+import { getPractitioner, PRACTITIONERS, slotsFor, SPECIALTIES, type Specialty } from '../../data/practitioners'
+import { useStore } from '../../store/AppStore'
+import { navigate } from '../../store/router'
+
+const dayLabel = (d: Date) => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })
+const fullDate = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+
+export function Directory({ initial }: { initial?: string }) {
+  const [spec, setSpec] = useState<Specialty | 'all'>((SPECIALTIES as string[]).includes(initial ?? '') ? (initial as Specialty) : 'all')
+  const [visioOnly, setVisioOnly] = useState(false)
+  const [q, setQ] = useState('')
+  const list = PRACTITIONERS.filter(
+    (p) => (spec === 'all' || p.specialty === spec) && (!visioOnly || p.visio) && `${p.name} ${p.city} ${p.focus.join(' ')}`.toLowerCase().includes(q.toLowerCase()),
+  )
+
+  return (
+    <Page title="Trouver un praticien" subtitle="Spécialistes des besoins des joueurs" backTo="/sante">
+      <input className="search" placeholder="Nom, ville, besoin (poignet, stress…)" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="chips">
+        <button className={spec === 'all' ? 'chip active' : 'chip'} onClick={() => setSpec('all')}>Tous</button>
+        {SPECIALTIES.map((s) => (
+          <button key={s} className={spec === s ? 'chip active' : 'chip'} onClick={() => setSpec(s)}>{s}</button>
+        ))}
+      </div>
+      <label className="toggle"><input type="checkbox" checked={visioOnly} onChange={(e) => setVisioOnly(e.target.checked)} /> Téléconsultation possible</label>
+      <div className="grid">
+        {list.length === 0 && <Empty>Aucun praticien ne correspond.</Empty>}
+        {list.map((p) => (
+          <Card key={p.id} onClick={() => navigate(`/sante/praticien/${p.id}`)}>
+            <div className="row-between">
+              <h3 className="card-title">{p.name}</h3>
+              <span className="muted">★ {p.rating.toFixed(1)}</span>
+            </div>
+            <p className="muted">{p.specialty} · {p.city}</p>
+            <div className="chips small">
+              {p.focus.slice(0, 2).map((f) => <Badge key={f}>{f}</Badge>)}
+              {p.visio && <Badge tone="primary">Visio</Badge>}
+            </div>
+          </Card>
+        ))}
+      </div>
+    </Page>
+  )
+}
+
+export function PractitionerDetail({ id }: { id: string }) {
+  const p = getPractitioner(id)
+  const { bookings, addBooking, userName } = useStore()
+  const days = useMemo(() => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i + 1); return d }), [])
+  const [dayIdx, setDayIdx] = useState(0)
+  const [slot, setSlot] = useState<string | null>(null)
+  const [mode, setMode] = useState<'cabinet' | 'visio'>('cabinet')
+  const [reason, setReason] = useState('')
+  const [confirmed, setConfirmed] = useState<string | null>(null)
+
+  if (!p) return <Page title="Praticien introuvable" backTo="/sante/praticiens">{null}</Page>
+
+  const day = days[dayIdx]
+  const taken = new Set(bookings.filter((b) => b.practitionerId === p.id).map((b) => b.date))
+  const slots = slotsFor(p.id, day).filter((s) => {
+    const [h, m] = s.split(':').map(Number)
+    const d = new Date(day); d.setHours(h, m)
+    return !taken.has(d.toISOString())
+  })
+  const onlyVisio = p.city === 'Visio uniquement'
+
+  if (confirmed)
+    return (
+      <Page title="Rendez-vous confirmé ✓" backTo="/sante">
+        <Card>
+          <strong>{p.name}</strong>
+          <p className="muted">{p.specialty}</p>
+          <p>{fullDate(confirmed)}</p>
+          <p className="muted">Un rappel te sera envoyé la veille (simulation).</p>
+        </Card>
+        <button className="btn btn-block" onClick={() => navigate('/sante/rdv')}>Voir mes rendez-vous</button>
+      </Page>
+    )
+
+  const book = () => {
+    if (!slot) return
+    const [h, m] = slot.split(':').map(Number)
+    const d = new Date(day); d.setHours(h, m)
+    const b = addBooking({ practitionerId: p.id, date: d.toISOString(), mode: onlyVisio ? 'visio' : mode, reason: reason || 'Consultation', patientName: userName })
+    setConfirmed(b.date)
+  }
+
+  return (
+    <Page title={p.name} subtitle={`${p.specialty} · ${p.city}`} backTo="/sante/praticiens">
+      <Card>
+        <p>{p.bio}</p>
+        <div className="chips small">{p.focus.map((f) => <Badge key={f}>{f}</Badge>)}</div>
+        <p className="muted">Tarif indicatif : {p.price} € · ★ {p.rating.toFixed(1)}</p>
+      </Card>
+
+      <Section title="Choisir un créneau">
+        <div className="chips scroll">
+          {days.map((d, i) => (
+            <button key={i} className={i === dayIdx ? 'chip active' : 'chip'} onClick={() => { setDayIdx(i); setSlot(null) }}>{dayLabel(d)}</button>
+          ))}
+        </div>
+        {slots.length === 0 ? <Empty>Pas de disponibilité ce jour-là.</Empty> : (
+          <div className="slots">
+            {slots.map((s) => <button key={s} className={slot === s ? 'slot active' : 'slot'} onClick={() => setSlot(s)}>{s}</button>)}
+          </div>
+        )}
+      </Section>
+
+      {slot && (
+        <Section title="Détails">
+          {!onlyVisio && p.visio && (
+            <div className="chips">
+              <button className={mode === 'cabinet' ? 'chip active' : 'chip'} onClick={() => setMode('cabinet')}>Au cabinet</button>
+              <button className={mode === 'visio' ? 'chip active' : 'chip'} onClick={() => setMode('visio')}>En visio</button>
+            </div>
+          )}
+          <textarea placeholder="Motif (facultatif) : douleur au poignet, stress avant tournoi…" value={reason} onChange={(e) => setReason(e.target.value)} />
+          <button className="btn btn-block" onClick={book}>Confirmer le {dayLabel(day)} à {slot}</button>
+        </Section>
+      )}
+    </Page>
+  )
+}
+
+export function MyBookings() {
+  const { bookings, cancelBooking } = useStore()
+  const sorted = [...bookings].sort((a, b) => a.date.localeCompare(b.date))
+  if (sorted.length === 0) return <Empty>Aucun rendez-vous pour l’instant.</Empty>
+  return (
+    <div className="grid">
+      {sorted.map((b) => {
+        const p = getPractitioner(b.practitionerId)
+        const past = new Date(b.date) < new Date()
+        return (
+          <Card key={b.id}>
+            <div className="row-between">
+              <strong>{p?.name}</strong>
+              <Badge tone={past ? 'neutral' : 'success'}>{past ? 'Passé' : 'À venir'}</Badge>
+            </div>
+            <p className="muted">{p?.specialty} · {b.mode === 'visio' ? 'Visio' : 'Cabinet'}</p>
+            <p>{fullDate(b.date)}</p>
+            <p className="muted small">Motif : {b.reason}</p>
+            {!past && <button className="btn btn-small btn-ghost" onClick={() => cancelBooking(b.id)}>Annuler</button>}
+          </Card>
+        )
+      })}
+    </div>
+  )
+}
