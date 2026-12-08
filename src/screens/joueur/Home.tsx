@@ -1,64 +1,83 @@
-import { Badge, Card, Page, Section } from '../../components/ui'
+import { PlanSummary } from '../../components/PlanSummary'
+import { Badge, Card, Locked, Page, Section } from '../../components/ui'
+import { DOMAIN_ORDER, DOMAINS } from '../../config/domains'
 import { getPractitioner } from '../../data/practitioners'
-import { GAMES } from '../../games/registry'
+import { GAMES, gamesOf } from '../../games/registry'
 import { todayKey, useStore } from '../../store/AppStore'
 import { navigate } from '../../store/router'
-import { sleepHours } from './sleep'
+import { CheckupResult } from './Checkup'
+import { IncludedVisitsCard } from './Rdv'
 
 export function Home() {
-  const { userName, bookings, results, sleepLogs, hydration } = useStore()
+  const { userName, bookings, results, checkups, hasFeature } = useStore()
   const upcoming = bookings.filter((b) => new Date(b.date) > new Date()).sort((a, b) => a.date.localeCompare(b.date))
-  const lastSleep = [...sleepLogs].sort((a, b) => b.date.localeCompare(a.date))[0]
-  const water = hydration[todayKey()] ?? 0
-  const reaction = results.filter((r) => r.gameId === 'reaction').at(-1)
+  const lastCheckup = checkups.at(-1)
+  const today = todayKey()
+  const doneToday = new Set(results.filter((r) => r.date.startsWith(today)).map((r) => r.gameId))
+
+  // Programme du jour : 1 exercice par domaine, en commençant par la priorité du bilan.
+  const order = lastCheckup ? [...DOMAIN_ORDER].sort((a, b) => lastCheckup.scores[a] - lastCheckup.scores[b]) : DOMAIN_ORDER
+  const program = order.map((d) => {
+    const open = gamesOf(d).filter((g) => !g.feature || hasFeature(g.feature))
+    return open.find((g) => !doneToday.has(g.id)) ?? open[0]
+  })
+  const doneCount = program.filter((g) => doneToday.has(g.id)).length
 
   return (
     <Page title={`Salut ${userName} 👋`} subtitle="Ton parcours du jour">
-      <div className="stat-row">
-        <button className="stat" onClick={() => navigate('/sante')}>
-          <span className="stat-value">{lastSleep ? `${sleepHours(lastSleep).toFixed(1)} h` : '–'}</span>
-          <span className="muted">Sommeil</span>
-        </button>
-        <button className="stat" onClick={() => navigate('/nutrition')}>
-          <span className="stat-value">{water} / 8</span>
-          <span className="muted">Verres d’eau</span>
-        </button>
-        <button className="stat" onClick={() => navigate('/reflexes/reaction')}>
-          <span className="stat-value">{reaction ? `${reaction.score}` : '–'}</span>
-          <span className="muted">Réaction (ms)</span>
-        </button>
-      </div>
+      <PlanSummary compact />
 
-      <Section title="Programme du jour">
+      {lastCheckup ? (
+        <Section title="Mon bilan" action={<button className="link" onClick={() => navigate('/bilan')}>Détails</button>}>
+          <CheckupResult checkup={lastCheckup} previous={checkups.at(-2)} />
+        </Section>
+      ) : (
+        <Card className="highlight" onClick={() => navigate('/bilan')}>
+          <strong>Fais ton bilan initial</strong>
+          <p className="muted">10 questions, 2 minutes : on identifie le domaine à travailler en priorité et on adapte ton programme.</p>
+          <Badge tone="primary">Commencer →</Badge>
+        </Card>
+      )}
+
+      <Section title={`Programme du jour · ${doneCount}/${program.length}`}>
+        <div className="progress"><div style={{ width: `${(doneCount / program.length) * 100}%` }} /></div>
         <div className="checklist">
-          <Card onClick={() => navigate('/sante')}>☐ Échauffement des mains (3 min)</Card>
-          <Card onClick={() => navigate('/reflexes')}>☐ 3 exercices de réflexes</Card>
-          <Card onClick={() => navigate('/communication')}>☐ 1 exercice de communication</Card>
-          <Card onClick={() => navigate('/sante')}>☐ Noter ta nuit</Card>
+          {program.map((g) => (
+            <Card key={g.id} onClick={() => navigate(`/${g.domain}/${g.id}`)}>
+              <div className="row-between">
+                <span>{doneToday.has(g.id) ? '✓' : '☐'} {g.title}</span>
+                <Badge>{DOMAINS[g.domain].icon} {DOMAINS[g.domain].label}</Badge>
+              </div>
+            </Card>
+          ))}
         </div>
       </Section>
 
-      <Section title="Prochain rendez-vous" action={<button className="link" onClick={() => navigate('/sante/praticiens')}>Prendre RDV</button>}>
-        {upcoming[0] ? (
-          <Card onClick={() => navigate('/sante/rdv')}>
+      <Section title="Programme ajusté par tes spécialistes">
+        <Locked feature="programs.adjusted">
+          <Card>
+            <p><strong>Léa Dubois · kiné</strong> : « Ajoute Nuque et épaules 2 fois par jour pendant les semaines de scrims. »</p>
+            <p><strong>Inès Garnier · psy</strong> : « Routine pré-match avant chaque match Premier. »</p>
+            <p className="muted small">Mis à jour après ton dernier RDV de prévention.</p>
+          </Card>
+        </Locked>
+      </Section>
+
+      <Section title="Rendez-vous" action={<button className="link" onClick={() => navigate('/rdv')}>Tout voir</button>}>
+        {upcoming[0] && (
+          <Card onClick={() => navigate('/rdv')}>
             <strong>{getPractitioner(upcoming[0].practitionerId)?.name}</strong>
             <p className="muted">
               {getPractitioner(upcoming[0].practitionerId)?.specialty} · {new Date(upcoming[0].date).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
             </p>
-            <Badge>{upcoming[0].mode === 'visio' ? 'Visio' : 'Cabinet'}</Badge>
-          </Card>
-        ) : (
-          <Card onClick={() => navigate('/sante/praticiens')}>
-            <p>Aucun rendez-vous prévu.</p>
-            <p className="muted">Trouve un kiné, un ostéo, un psy du sport, un nutritionniste ou un ophtalmo spécialisés e-sport.</p>
+            {upcoming[0].included ? <Badge tone="success">Inclus · visio 20 min</Badge> : <Badge>{upcoming[0].mode === 'visio' ? 'Visio' : 'Cabinet'}</Badge>}
           </Card>
         )}
+        <IncludedVisitsCard />
       </Section>
 
-      <Section title="Derniers scores">
-        {results.length === 0 ? (
-          <p className="muted">Pas encore de partie. Lance un exercice !</p>
-        ) : (
+      {results.length > 0 && (
+        <Section title="Derniers exercices">
           <ul className="list">
             {[...results].reverse().slice(0, 4).map((r) => {
               const g = GAMES.find((x) => x.id === r.gameId)
@@ -70,8 +89,8 @@ export function Home() {
               )
             })}
           </ul>
-        )}
-      </Section>
+        </Section>
+      )}
     </Page>
   )
 }

@@ -23,31 +23,45 @@ Site 100 % statique (routage par hash `#/…`), déployable tel quel :
 
 ## Fonctionnalités
 
+Application freemium de santé préventive et de préparation à la performance pour les joueurs compétitifs amateurs et semi-pros (16-25 ans).
+
 | Rôle | Écrans |
 | --- | --- |
-| Joueur | Accueil (programme du jour), Santé & sommeil (journal, conseils, prise de RDV), Nutrition (hydratation, guides), Communication et Réflexes (mini-jeux) |
-| Gestionnaire d'équipe | Suivi de l'équipe, planning santé, licence structure |
-| Professionnel de santé | Agenda (reçoit les RDV pris côté joueur), patients, abonnement praticien |
+| Joueur | Accueil (formule, bilan, programme du jour), Exercices (5 domaines), RDV (prévention incluse + annuaire), Ma formule |
+| Coach | Tableau de bord d'équipe, planning (exercices collectifs), Pack équipe |
 
-Le rôle se change dans la barre du haut. L'offre (Free / Pro / Élite) se change dans **Profil** pour simuler le contenu débloqué.
+Le rôle se change dans la barre du haut. La formule (Découverte / Pro / Élite) se change dans **Ma formule** pour simuler le contenu débloqué.
 
-### Mini-jeux
+### Parcours joueur
 
-Chaque partie enregistre un score et alimente un historique (record, évolution, dernières parties).
+- **Bilan initial** : 10 questions, un score par domaine et une priorité. Bilan mensuel avec la formule Pro.
+- **5 domaines, 20 exercices** : Kiné (routines guidées), Santé mentale (respirations, reset anti-tilt, journal de sommeil), Nutrition (quiz, hydratation, guides), Concentration (réaction, précision, Go / No-Go, Stroop), Communication (annonces, mémoire, scénarios, quiz débrief).
+- **Analyse** après chaque exercice : niveau, explications, conseils et tendance.
+- **RDV de prévention inclus** (20 min en visio) : Pro = 1 au choix, Élite = kiné, psy et diététicien chaque trimestre. Les autres consultations de l'annuaire sont payées directement au praticien.
 
-- Réflexes : Temps de réaction, Précision, Go / No-Go (Pro)
-- Communication : Annonces rapides, Mémoire des annonces (Pro), Scénarios d'équipe (Élite)
+### Formules
+
+| Formule | Prix TTC/mois | Contenu |
+| --- | --- | --- |
+| Découverte | Gratuit | Bilan initial, 1 exercice par domaine, annuaire |
+| Pro | 12,99 € | Programmes complets, bilan mensuel, 1 RDV au choix à l'inscription |
+| Élite | 44,99 € | Tout le Pro, programmes ajustés par les spécialistes, 3 RDV par trimestre |
+| Pack équipe | dès 69 € | Jusqu'à 7 joueurs, programmes complets, exercices collectifs, tableau de bord coach, sans RDV |
 
 ## Où modifier quoi
 
 | Besoin | Fichier |
 | --- | --- |
-| Charte graphique (couleurs, police, arrondis) | `src/theme.css` |
-| Contenu de chaque offre (Free / Pro / Élite) et prix | `src/config/plans.ts` |
-| Ajouter un mini-jeu | créer le composant dans `src/games/` puis l'ajouter à `src/games/registry.ts` |
+| Charte graphique (couleurs, police, arrondis, couleurs des formules) | `src/theme.css` |
+| Formules : prix, contenu affiché, fonctionnalités verrouillées | `src/config/plans.ts` |
+| Quota de RDV inclus | `src/config/visits.ts` |
+| Domaines (nom, icône, conseil) | `src/config/domains.ts` |
+| Ajouter un exercice | routine ou quiz dans `src/games/exercises.ts`, ou composant dans `src/games/`, puis l'ajouter à `src/games/registry.ts` (garder 1 exercice `free` par domaine) |
+| Analyse des résultats | `src/games/analysis.ts` |
+| Questions du bilan | `src/screens/joueur/Checkup.tsx` |
 | Praticiens fictifs | `src/data/practitioners.ts` |
 | Guides sommeil / nutrition | `src/data/content.ts` |
-| Équipe fictive (gestionnaire) | `src/data/team.ts` |
+| Équipe fictive (coach) | `src/data/team.ts` |
 | Navigation et onglets par rôle | `src/components/Layout.tsx`, `src/App.tsx` |
 
 ## Stack

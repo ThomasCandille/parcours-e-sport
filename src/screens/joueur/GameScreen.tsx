@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
+import { ResultAnalysis } from '../../components/Analysis'
 import { ScoreHistory } from '../../components/History'
 import { Card, Locked, Page, Section } from '../../components/ui'
 import { getGame } from '../../games/registry'
@@ -12,7 +13,7 @@ export function GameScreen({ id, backTo }: { id: string; backTo: string }) {
     addRef.current = addResult
   }, [addResult])
   // Callback stable : les jeux à minuterie ne redémarrent pas à chaque rendu.
-  const onFinish = useCallback((score: number, detail?: string) => addRef.current({ gameId: id, score, detail }), [id])
+  const onFinish = useCallback((score: number, detail?: string, stats?: Record<string, number>) => addRef.current({ gameId: id, score, detail, stats }), [id])
 
   if (!game) return <Page title="Jeu introuvable" backTo={backTo}>{null}</Page>
   const Game = game.component
@@ -21,6 +22,7 @@ export function GameScreen({ id, backTo }: { id: string; backTo: string }) {
       <Card>
         <Game onFinish={onFinish} />
       </Card>
+      <ResultAnalysis game={game} />
       <Section title="Historique">
         <ScoreHistory game={game} />
       </Section>

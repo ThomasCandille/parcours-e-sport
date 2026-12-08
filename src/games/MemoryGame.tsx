@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { GameProps } from './types'
 
-const CALLS = ['Gauche', 'Droite', 'Centre', 'Recul', 'Go', 'Focus']
+const CALLS = ['Site A', 'Site B', 'Mid', 'Rotate', 'Push', 'Save']
 
 export default function MemoryGame({ onFinish }: GameProps) {
   const [seq, setSeq] = useState<number[]>([])
@@ -46,8 +46,8 @@ export default function MemoryGame({ onFinish }: GameProps) {
   return (
     <div className="game">
       <p className="muted">
-        {phase === 'idle' && 'Mémorise la séquence d’annonces puis reproduis-la.'}
-        {phase === 'show' && 'Écoute l’annonce…'}
+        {phase === 'idle' && 'Des boutons s’allument un par un. Retiens l’ordre, puis touche-les dans le même ordre. La suite s’allonge à chaque fois.'}
+        {phase === 'show' && 'Regarde bien…'}
         {phase === 'input' && `À toi : ${input.length} / ${seq.length}`}
         {phase === 'over' && `Terminé : ${Math.max(0, seq.length - 1)} annonces retenues`}
       </p>

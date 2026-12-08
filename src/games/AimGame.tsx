@@ -24,7 +24,7 @@ export default function AimGame({ onFinish }: GameProps) {
           setDone(true)
           const { hits: h, misses: m } = stats.current
           const acc = h + m === 0 ? 0 : Math.round((h / (h + m)) * 100)
-          onFinish(h, `précision ${acc} %`)
+          onFinish(h, `précision ${acc} %`, { hits: h, misses: m, acc })
           return 0
         }
         return l - 1
@@ -47,6 +47,7 @@ export default function AimGame({ onFinish }: GameProps) {
 
   return (
     <div className="game">
+      {!running && <p className="muted">Touche le plus de cibles possible en 20 secondes. Évite de toucher à côté.</p>}
       <div className="game-hud">
         <span>⏱ {left} s</span>
         <span>🎯 {hits}</span>

@@ -9,6 +9,7 @@ export default function ReactionGame({ onFinish }: GameProps) {
   const [times, setTimes] = useState<number[]>([])
   const start = useRef(0)
   const timer = useRef<number | undefined>(undefined)
+  const early = useRef(0)
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
@@ -24,6 +25,7 @@ export default function ReactionGame({ onFinish }: GameProps) {
     if (phase === 'idle' || phase === 'early' || phase === 'shown') return arm()
     if (phase === 'waiting') {
       window.clearTimeout(timer.current)
+      early.current++
       return setPhase('early')
     }
     if (phase === 'go') {
@@ -33,17 +35,19 @@ export default function ReactionGame({ onFinish }: GameProps) {
       if (next.length >= ROUNDS) {
         const avg = Math.round(next.reduce((a, b) => a + b, 0) / next.length)
         setPhase('done')
-        onFinish(avg, `meilleur ${Math.min(...next)} ms`)
+        const best = Math.min(...next)
+        const worst = Math.max(...next)
+        onFinish(avg, `meilleur ${best} ms`, { best, worst, spread: worst - best, early: early.current })
       } else setPhase('shown')
     }
   }
 
   const last = times[times.length - 1]
   const label: Record<Phase, string> = {
-    idle: 'Touche pour commencer',
+    idle: 'Touche pour commencer. Attends que l’écran devienne vert, puis touche le plus vite possible.',
     waiting: 'Attends le vert…',
     go: 'TOUCHE !',
-    early: 'Trop tôt ! Touche pour réessayer',
+    early: 'Trop tôt ! Attends le vert. Touche pour réessayer.',
     shown: `${last} ms. Touche pour continuer`,
     done: `Moyenne : ${Math.round(times.reduce((a, b) => a + b, 0) / Math.max(1, times.length))} ms`,
   }
@@ -57,7 +61,7 @@ export default function ReactionGame({ onFinish }: GameProps) {
         {label[phase]}
       </button>
       {phase === 'done' && (
-        <button className="btn" onClick={() => { setTimes([]); setPhase('idle') }}>
+        <button className="btn" onClick={() => { setTimes([]); early.current = 0; setPhase('idle') }}>
           Rejouer
         </button>
       )}

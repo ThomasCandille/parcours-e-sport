@@ -1,16 +1,15 @@
-import { Card, Locked, Page, Section } from '../../components/ui'
+import { Card, Locked, Section } from '../../components/ui'
 import { NUTRITION_GUIDES, PERSONAL_PLAN } from '../../data/content'
 import { todayKey, useStore } from '../../store/AppStore'
-import { navigate } from '../../store/router'
-import { GuideList } from './Health'
+import { GuideList } from './Guides'
 
-export function Nutrition() {
+export function NutritionTools() {
   const { hydration, setHydration } = useStore()
   const today = todayKey()
   const water = hydration[today] ?? 0
 
   return (
-    <Page title="Nutrition" subtitle="Adaptée à ton rythme de compétition.">
+    <>
       <Card title="Hydratation du jour">
         <div className="water">
           {Array.from({ length: 8 }, (_, i) => (
@@ -34,14 +33,6 @@ export function Nutrition() {
         </Locked>
       </Section>
 
-      <Section title="Suivi par un nutritionniste">
-        <Locked feature="nutrition.coach">
-          <Card onClick={() => navigate('/sante/praticiens?s=Nutritionniste')}>
-            <p>Un bilan mensuel inclus avec un nutritionniste partenaire.</p>
-            <p className="muted">Réserver mon bilan →</p>
-          </Card>
-        </Locked>
-      </Section>
-    </Page>
+    </>
   )
 }
