@@ -67,10 +67,11 @@ export function TeamPlanning() {
   const { bookings, userName } = useStore()
   const mock = [
     { who: 'Rook', with: 'Camille Morel · Kinésithérapeute', when: 'Jeudi 14:00' },
-    { who: 'Équipe', with: 'Thomas Roux · Psychologue du sport', when: 'Samedi 10:00 (séance collective)' },
+    { who: 'Équipe', with: 'Exercice collectif · Scénarios d’équipe + débrief', when: 'Samedi 10:00' },
+    { who: 'Équipe', with: 'Exercice collectif · Échauffement des mains avant scrims', when: 'Chaque jour 18:45' },
   ]
   return (
-    <Page title="Planning santé" subtitle="Rendez-vous de l’équipe">
+    <Page title="Planning" subtitle="Exercices collectifs et rendez-vous des joueurs">
       <div className="grid">
         {bookings.map((b) => {
           const p = getPractitioner(b.practitionerId)
@@ -90,7 +91,7 @@ export function TeamPlanning() {
           </Card>
         ))}
       </div>
-      <button className="btn btn-block" onClick={() => navigate('/sante/praticiens')} disabled>Réserver pour un joueur (bientôt)</button>
+      <button className="btn btn-block" onClick={() => navigate('/rdv/praticiens')} disabled>Réserver pour un joueur (bientôt)</button>
     </Page>
   )
 }

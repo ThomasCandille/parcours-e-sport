@@ -3,8 +3,8 @@
   "short_name": "Parcours",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f6f8",
-  "theme_color": "#1f2937",
+  "background_color": "#fffbf3",
+  "theme_color": "#140822",
   "lang": "fr",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

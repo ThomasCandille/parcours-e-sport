@@ -1,11 +1,11 @@
+import type { Domain } from '../config/domains'
 import type { Tier } from '../config/plans'
 
-export type Role = 'joueur' | 'manager' | 'pro'
+export type Role = 'joueur' | 'manager'
 
 export const ROLE_LABELS: Record<Role, string> = {
   joueur: 'Joueur',
-  manager: 'Gestionnaire d’équipe',
-  pro: 'Professionnel de santé',
+  manager: 'Coach',
 }
 
 export interface Booking {
@@ -17,6 +17,8 @@ export interface Booking {
   reason: string
   patientName: string
   createdAt: string
+  /** RDV de prévention inclus dans la formule (20 min, visio, 0 €) */
+  included?: boolean
 }
 
 export interface GameResult {
@@ -24,6 +26,8 @@ export interface GameResult {
   gameId: string
   score: number
   detail?: string
+  /** mesures détaillées de la partie, utilisées par l'analyse (absentes sur les anciennes parties) */
+  stats?: Record<string, number>
   date: string
 }
 
@@ -35,6 +39,12 @@ export interface SleepLog {
   quality: number
 }
 
+/** Bilan : score de 0 (à travailler) à 100 (très bien) par domaine. */
+export interface Checkup {
+  date: string
+  scores: Record<Domain, number>
+}
+
 export interface AppState {
   role: Role
   tier: Tier
@@ -44,4 +54,5 @@ export interface AppState {
   sleepLogs: SleepLog[]
   /** verres d'eau par jour (YYYY-MM-DD) */
   hydration: Record<string, number>
+  checkups: Checkup[]
 }

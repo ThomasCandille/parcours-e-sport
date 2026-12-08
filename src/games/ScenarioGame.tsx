@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { GameProps } from './types'
 
 interface Scenario {
@@ -10,38 +10,38 @@ interface Scenario {
 const SCENARIOS: Scenario[] = [
   {
     title: 'Coéquipier en tilt',
-    text: 'Après 3 défaites, un coéquipier s’énerve au vocal et accuse tout le monde.',
+    text: 'Score 3-9 sur Bind : votre duelliste s’énerve au vocal et accuse tout le monde.',
     options: [
-      { label: 'Lui répondre sur le même ton', points: 0, feedback: 'L’escalade fait monter la tension de toute l’équipe.' },
-      { label: 'Proposer une pause de 5 min et recentrer sur le prochain objectif', points: 3, feedback: 'Bonne réponse : on coupe la spirale et on redonne un cap.' },
-      { label: 'Le mettre en sourdine', points: 1, feedback: 'Ça protège le groupe à court terme mais ne règle rien.' },
+      { label: 'Lui répondre sur le même ton', points: 0, feedback: 'Ça énerve encore plus tout le monde.' },
+      { label: 'Proposer une pause de 5 min, puis un objectif simple pour la suite', points: 3, feedback: 'Bonne réponse : la pause calme le jeu, et l’équipe sait quoi faire ensuite.' },
+      { label: 'Le mettre en sourdine', points: 1, feedback: 'Ça calme sur le moment, mais le problème reste.' },
     ],
   },
   {
     title: 'Désaccord de stratégie',
-    text: 'Ton capitaine choisit une stratégie avec laquelle tu n’es pas d’accord, en pleine partie.',
+    text: 'Ton IGL appelle un force buy alors que tu aurais préféré un full eco.',
     options: [
-      { label: 'Suivre l’appel et en parler au débrief', points: 3, feedback: 'Exactement : une décision suivie à 5 vaut mieux qu’une bonne idée à 2.' },
-      { label: 'Faire ta propre stratégie', points: 0, feedback: 'L’équipe se retrouve désorganisée.' },
-      { label: 'Contester immédiatement au vocal', points: 1, feedback: 'Le débat en plein jeu fait perdre du temps et de la clarté.' },
+      { label: 'Suivre l’appel et en parler au débrief', points: 3, feedback: 'Oui : un plan suivi par les 5 marche mieux qu’une bonne idée suivie par 2.' },
+      { label: 'Garder tes crédits et jouer seul ton eco', points: 0, feedback: 'L’équipe ne joue plus ensemble.' },
+      { label: 'Dire tout de suite au vocal que tu n’es pas d’accord', points: 1, feedback: 'Débattre en plein match fait perdre du temps et sème le doute.' },
     ],
   },
   {
     title: 'Débrief après défaite',
-    text: 'Le coach demande à chacun ce qui n’a pas marché.',
+    text: 'En revoyant la VOD, le coach demande à chacun ce qui n’a pas marché.',
     options: [
-      { label: 'Parler de tes propres erreurs d’abord', points: 3, feedback: 'Montrer l’exemple encourage les autres à faire de même.' },
-      { label: 'Lister les erreurs des autres', points: 0, feedback: 'Les coéquipiers se ferment et le débrief devient un procès.' },
-      { label: 'Dire que tout va bien', points: 1, feedback: 'Évite le conflit mais ne fait pas progresser.' },
+      { label: 'Parler de tes propres erreurs d’abord', points: 3, feedback: 'Si tu commences par toi, les autres osent aussi parler de leurs erreurs.' },
+      { label: 'Lister les erreurs des autres', points: 0, feedback: 'Les autres se braquent et plus personne n’écoute.' },
+      { label: 'Dire que tout va bien', points: 1, feedback: 'Pas de dispute, mais personne ne progresse.' },
     ],
   },
   {
     title: 'Nouveau joueur',
-    text: 'Un remplaçant rejoint l’équipe pour un match et ne connaît pas vos annonces.',
+    text: 'Un remplaçant joue un match avec vous. Il ne connaît pas vos annonces ni vos stratégies.',
     options: [
-      { label: 'Le laisser se débrouiller', points: 0, feedback: 'Il risque de se sentir isolé et de mal jouer.' },
-      { label: 'Faire un point de 5 min sur le vocabulaire commun', points: 3, feedback: 'Un langage partagé, c’est la base d’une bonne comm.' },
-      { label: 'Lui demander de ne pas parler', points: 1, feedback: 'Simple, mais on perd ses informations.' },
+      { label: 'Le laisser se débrouiller', points: 0, feedback: 'Il risque de se sentir seul et de mal jouer.' },
+      { label: 'Prendre 5 min pour lui expliquer vos annonces', points: 3, feedback: 'Parler le même langage, c’est la base pour bien communiquer.' },
+      { label: 'Lui demander de ne pas parler', points: 1, feedback: 'C’est simple, mais l’équipe perd ses infos.' },
     ],
   },
 ]
@@ -52,13 +52,14 @@ export default function ScenarioGame({ onFinish }: GameProps) {
   const [choice, setChoice] = useState<number | null>(null)
   const max = SCENARIOS.length * 3
   const done = i >= SCENARIOS.length
+  const picks = useRef({ optimal: 0, partial: 0, bad: 0 })
 
   if (done)
     return (
       <div className="game">
         <p className="big">{Math.round((total / max) * 100)} %</p>
         <p className="muted">Score de communication</p>
-        <button className="btn" onClick={() => { setI(0); setTotal(0); setChoice(null) }}>Rejouer</button>
+        <button className="btn" onClick={() => { setI(0); setTotal(0); setChoice(null); picks.current = { optimal: 0, partial: 0, bad: 0 } }}>Rejouer</button>
       </div>
     )
 
@@ -72,7 +73,7 @@ export default function ScenarioGame({ onFinish }: GameProps) {
       </div>
       <div className="choices">
         {s.options.map((o, k) => (
-          <button key={k} className={choice === k ? (o.points === 3 ? 'choice good' : 'choice bad') : 'choice'} disabled={choice !== null} onClick={() => { setChoice(k); setTotal((t) => t + o.points) }}>
+          <button key={k} className={choice === k ? (o.points === 3 ? 'choice good' : 'choice bad') : 'choice'} disabled={choice !== null} onClick={() => { setChoice(k); setTotal((t) => t + o.points); picks.current[o.points === 3 ? 'optimal' : o.points > 0 ? 'partial' : 'bad']++ }}>
             {o.label}
           </button>
         ))}
@@ -86,7 +87,7 @@ export default function ScenarioGame({ onFinish }: GameProps) {
               const ni = i + 1
               setI(ni)
               setChoice(null)
-              if (ni >= SCENARIOS.length) onFinish(Math.round((total / max) * 100), `${SCENARIOS.length} scénarios`)
+              if (ni >= SCENARIOS.length) onFinish(Math.round((total / max) * 100), `${SCENARIOS.length} scénarios`, { ...picks.current })
             }}
           >
             Suivant

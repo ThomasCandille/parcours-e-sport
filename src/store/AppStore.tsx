@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { FEATURES, tierAllows, type FeatureId, type Tier } from '../config/plans'
-import type { AppState, Booking, GameResult, Role, SleepLog } from './types'
+import { ROLE_LABELS, type AppState, type Booking, type Checkup, type GameResult, type Role, type SleepLog } from './types'
 
 const STORAGE_KEY = 'parcours-esport:v1'
 
@@ -12,12 +12,17 @@ const DEFAULT_STATE: AppState = {
   results: [],
   sleepLogs: [],
   hydration: {},
+  checkups: [],
 }
 
 function load(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) }
+    if (raw) {
+      const s: AppState = { ...DEFAULT_STATE, ...JSON.parse(raw) }
+      // un rôle supprimé (ex. ancien rôle « pro ») revient au joueur
+      return s.role in ROLE_LABELS ? s : { ...s, role: 'joueur' }
+    }
   } catch {
     /* stockage indisponible : on repart de zéro */
   }
@@ -36,6 +41,7 @@ interface Store extends AppState {
   addResult: (r: Omit<GameResult, 'id' | 'date'>) => void
   addSleepLog: (log: SleepLog) => void
   setHydration: (date: string, glasses: number) => void
+  addCheckup: (scores: Checkup['scores']) => void
   hasFeature: (f: FeatureId) => boolean
   reset: () => void
 }
@@ -70,6 +76,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       addResult: (r) => patch((s) => ({ results: [...s.results, { ...r, id: uid(), date: new Date().toISOString() }] })),
       addSleepLog: (log) => patch((s) => ({ sleepLogs: [...s.sleepLogs.filter((l) => l.date !== log.date), log] })),
       setHydration: (date, glasses) => patch((s) => ({ hydration: { ...s.hydration, [date]: Math.max(0, glasses) } })),
+      addCheckup: (scores) => patch((s) => ({ checkups: [...s.checkups, { date: new Date().toISOString(), scores }] })),
       hasFeature: (f) => tierAllows(state.tier, FEATURES[f].tier),
       reset: () => setState(DEFAULT_STATE),
     }),

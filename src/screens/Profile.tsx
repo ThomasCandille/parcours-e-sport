@@ -1,49 +1,61 @@
+import { PlanSummary } from '../components/PlanSummary'
 import { Badge, Card, Page, Section } from '../components/ui'
-import { FEATURES, PLANS, PRACTITIONER_PLAN, TEAM_LICENSE, TIER_ORDER, type FeatureId } from '../config/plans'
+import { PLANS, TEAM_LICENSE, TIER_ORDER } from '../config/plans'
 import { useStore } from '../store/AppStore'
 import { ROLE_LABELS } from '../store/types'
 
-function OfferCard({ label, price, items }: { label: string; price: string; items: string[] }) {
+function TeamPackCard({ active }: { active: boolean }) {
   return (
-    <Card title={label}>
-      <p className="muted">{price}</p>
-      <ul className="bullets">{items.map((i) => <li key={i}>{i}</li>)}</ul>
-      <Badge tone="primary">Offre active (démo)</Badge>
+    <Card title={TEAM_LICENSE.label} className={active ? 'plan active' : 'plan'}>
+      <p className="muted">{TEAM_LICENSE.price}</p>
+      <ul className="bullets">{TEAM_LICENSE.items.map((i) => <li key={i}>{i}</li>)}</ul>
+      {active && <Badge tone="success">Actif (démo)</Badge>}
     </Card>
   )
 }
 
 export function Profile() {
   const { role, tier, setTier, userName, setUserName, reset } = useStore()
+  const next = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1]
+
+  if (role === 'manager')
+    return (
+      <Page title="Pack équipe" subtitle={ROLE_LABELS[role]}>
+        <TeamPackCard active />
+        <button className="btn btn-ghost btn-block" onClick={() => { if (window.confirm('Effacer toutes les données de démo ?')) reset() }}>Réinitialiser les données</button>
+      </Page>
+    )
 
   return (
-    <Page title="Profil" subtitle={ROLE_LABELS[role]}>
-      <Card>
-        <label>Pseudo<input value={userName} onChange={(e) => setUserName(e.target.value)} /></label>
-      </Card>
+    <Page title="Ma formule" subtitle="Prototype : change de formule pour simuler ce qui est débloqué.">
+      <PlanSummary onUpgrade={next ? () => setTier(next) : undefined} />
 
-      {role === 'joueur' && (
-        <Section title="Abonnement">
-          <p className="muted small">Prototype : choisis une offre pour simuler le contenu débloqué.</p>
-          <div className="grid">
-            {TIER_ORDER.map((t) => {
-              const included = (Object.keys(FEATURES) as FeatureId[]).filter((f) => FEATURES[f].tier === t)
-              return (
-                <Card key={t} className={tier === t ? 'plan active' : 'plan'} onClick={() => setTier(t)}>
-                  <div className="row-between">
-                    <h3 className="card-title">{PLANS[t].label}</h3>
-                    {tier === t ? <Badge tone="success">Actuel</Badge> : <span className="muted">{PLANS[t].price}</span>}
-                  </div>
-                  <p className="muted">{PLANS[t].pitch}</p>
-                  {included.length > 0 && <ul className="bullets">{included.map((f) => <li key={f}>{FEATURES[f].label}</li>)}</ul>}
-                </Card>
-              )
-            })}
-          </div>
-        </Section>
-      )}
-      {role === 'pro' && <Section title="Mon abonnement"><OfferCard {...PRACTITIONER_PLAN} /></Section>}
-      {role === 'manager' && <Section title="Ma licence"><OfferCard {...TEAM_LICENSE} /></Section>}
+      <Section title="Comparer les formules">
+        <div className="grid">
+          {TIER_ORDER.map((t) => (
+            <Card key={t} className={tier === t ? `plan active tier-${t}` : 'plan'} onClick={() => setTier(t)}>
+              <div className="row-between">
+                <h3 className="card-title">{PLANS[t].label}</h3>
+                {tier === t ? <Badge tone="success">Ta formule</Badge> : <span className="plan-price">{PLANS[t].price}</span>}
+              </div>
+              <p className="muted">{PLANS[t].pitch}</p>
+              <ul className="bullets">{PLANS[t].items.map((i) => <li key={i}>{i}</li>)}</ul>
+              {tier !== t && <span className="link">Choisir {PLANS[t].label} →</span>}
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Tu joues en équipe ?">
+        <TeamPackCard active={false} />
+        <p className="muted small">Le pack est souscrit par le coach : chaque joueur reçoit le programme complet.</p>
+      </Section>
+
+      <Section title="Profil">
+        <Card>
+          <label>Pseudo<input value={userName} onChange={(e) => setUserName(e.target.value)} /></label>
+        </Card>
+      </Section>
 
       <button className="btn btn-ghost btn-block" onClick={() => { if (window.confirm('Effacer toutes les données de démo ?')) reset() }}>Réinitialiser les données</button>
     </Page>

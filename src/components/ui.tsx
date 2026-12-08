@@ -73,7 +73,7 @@ export function Locked({ feature, children }: { feature: FeatureId; children: Re
       </span>
       <div>
         <strong>{f.label}</strong>
-        <p className="muted">Disponible avec l’offre {PLANS[f.tier].label}.</p>
+        <p className="muted">Disponible avec la formule {PLANS[f.tier].label} · {PLANS[f.tier].price}</p>
       </div>
       <button className="btn btn-small" onClick={() => navigate('/profil')}>
         Voir les offres

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { DOMAIN_ORDER } from '../config/domains'
 import { PLANS } from '../config/plans'
 import { useStore } from '../store/AppStore'
 import { navigate } from '../store/router'
@@ -8,25 +9,21 @@ export interface NavItem {
   path: string
   label: string
   icon: string
+  /** autres sections qui activent cet onglet */
+  match?: string[]
 }
 
 export const NAV: Record<Role, NavItem[]> = {
   joueur: [
-    { path: 'accueil', label: 'Accueil', icon: '⌂' },
-    { path: 'sante', label: 'Santé', icon: '♥' },
-    { path: 'nutrition', label: 'Nutrition', icon: '✿' },
-    { path: 'communication', label: 'Comm.', icon: '◎' },
-    { path: 'reflexes', label: 'Réflexes', icon: '⚡' },
+    { path: 'accueil', label: 'Accueil', icon: '⌂', match: ['bilan'] },
+    { path: 'exercices', label: 'Exercices', icon: '⚡', match: DOMAIN_ORDER },
+    { path: 'rdv', label: 'RDV', icon: '♥' },
+    { path: 'profil', label: 'Ma formule', icon: '★' },
   ],
   manager: [
     { path: 'equipe', label: 'Équipe', icon: '◉' },
     { path: 'planning', label: 'Planning', icon: '▦' },
-    { path: 'profil', label: 'Licence', icon: '☰' },
-  ],
-  pro: [
-    { path: 'agenda', label: 'Agenda', icon: '▦' },
-    { path: 'patients', label: 'Patients', icon: '◉' },
-    { path: 'profil', label: 'Cabinet', icon: '☰' },
+    { path: 'profil', label: 'Pack équipe', icon: '☰' },
   ],
 }
 
@@ -57,7 +54,7 @@ export function Layout({ section, children }: { section: string; children: React
           ))}
         </select>
         {role === 'joueur' && (
-          <button className="avatar" aria-label="Profil et abonnement" onClick={() => navigate('/profil')}>
+          <button className={`avatar tier-${tier}`} aria-label={`Formule ${PLANS[tier].label}`} onClick={() => navigate('/profil')}>
             {PLANS[tier].label}
           </button>
         )}
@@ -65,7 +62,7 @@ export function Layout({ section, children }: { section: string; children: React
       <main className="content">{children}</main>
       <nav className="bottomnav" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
         {items.map((it) => (
-          <button key={it.path} className={section === it.path ? 'nav-item active' : 'nav-item'} onClick={() => navigate(it.path)}>
+          <button key={it.path} className={section === it.path || it.match?.includes(section) ? 'nav-item active' : 'nav-item'} onClick={() => navigate(it.path)}>
             <span className="nav-icon" aria-hidden>
               {it.icon}
             </span>
