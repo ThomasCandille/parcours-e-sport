@@ -31,7 +31,7 @@ h1, h2, h3, p { margin: 0; }
   padding: calc(env(safe-area-inset-top) + var(--space-2)) var(--space-3) var(--space-2);
   background: var(--color-header); color: var(--color-header-text);
 }
-.brand { min-width: 0; text-align: left; background: none; border: 0; font-weight: 800; font-size: .95rem; line-height: 1.05; text-transform: uppercase; padding: 0; color: inherit; }
+.brand { min-width: 0; text-align: left; background: none; border: 0; font-weight: 700; font-size: .95rem; line-height: 1.05; text-transform: uppercase; padding: 0; color: inherit; }
 .brand { display: flex; align-items: center; gap: 8px; }
 .brand .logo { flex-shrink: 0; }
 /* sur téléphone, pas la place pour le nom à côté du sélecteur : le logo seul */
@@ -56,7 +56,7 @@ h1, h2, h3, p { margin: 0; }
 .page { display: flex; flex-direction: column; gap: var(--space-3); }
 .page-header { display: flex; align-items: flex-start; gap: var(--space-2); }
 .page-title { flex: 1; min-width: 0; }
-.page-title h1 { font-size: clamp(.95rem, 4.9vw, 1.25rem); hyphens: auto; overflow-wrap: break-word; font-weight: 800; text-transform: uppercase; line-height: 1.15; }
+.page-title h1 { font-size: clamp(1.15rem, 6.2vw, 1.5rem); hyphens: auto; overflow-wrap: break-word; font-weight: 700; text-transform: uppercase; line-height: 1.2; }
 .section { display: flex; flex-direction: column; gap: var(--space-2); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; }
 .section-head h2 { font-size: 1.05rem; font-weight: 700; }
@@ -176,7 +176,7 @@ textarea { min-height: 80px; resize: vertical; }
 .plan-hero-kicker { font-size: .72rem; text-transform: uppercase; letter-spacing: .25em; opacity: .85; }
 .plan-hero .row-between { flex-wrap: wrap; }
 .plan-hero .row-between > div { min-width: 0; }
-.plan-hero-title { font-size: clamp(1.1rem, 6vw, 1.3rem); overflow-wrap: anywhere; font-weight: 800; text-transform: uppercase; color: var(--tier); }
+.plan-hero-title { font-size: clamp(1.25rem, 7vw, 1.6rem); overflow-wrap: anywhere; font-weight: 700; text-transform: uppercase; color: var(--tier); }
 .plan-hero-price { font-weight: 700; white-space: nowrap; }
 .plan-usage { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
 .plan-usage > div { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, .15); font-size: .75rem; }
@@ -200,7 +200,7 @@ textarea { min-height: 80px; resize: vertical; }
 .breath-out { transform: scale(.6); }
 
 /* Stroop */
-.stroop-word { font-size: 2.4rem; font-weight: 800; letter-spacing: .04em; padding: var(--space-3) 0; }
+.stroop-word { font-size: 2.4rem; font-weight: 700; letter-spacing: .04em; padding: var(--space-3) 0; }
 .stroop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .stroop-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
 
@@ -219,7 +219,7 @@ textarea { min-height: 80px; resize: vertical; }
 /* la coupe est sur la boîte intérieure : sur le <dialog>, elle masquerait aussi le fond assombri */
 .dialog-box { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); background: var(--color-surface);
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
-.dialog h2 { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; }
+.dialog h2 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; }
 .dialog::backdrop { background: rgba(20, 8, 34, .6); }
 .dialog-actions { display: flex; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-2); }
 
