@@ -6,7 +6,7 @@ export interface Step {
   label: string
   detail?: string
   seconds: number
-  /** animation du cercle de respiration */
+  /** animation de la vague de respiration */
   breath?: 'in' | 'out' | 'hold'
 }
 
@@ -80,10 +80,20 @@ export function makeRoutine(steps: Step[]): ComponentType<GameProps> {
       )
 
     const s = steps[i]
+    // Pendant « Garde l’air », la vague reste au niveau atteint à l’étape d’avant (haut après inspire, bas après souffle)
+    const level = steps.slice(0, i + 1).findLast((x) => x.breath && x.breath !== 'hold')?.breath
     return (
       <div className="game">
         <p className="muted">Étape {i + 1} / {steps.length}</p>
-        {s.breath && <div className={`breath breath-${s.breath}`} style={{ transitionDuration: `${s.seconds}s` }} aria-hidden />}
+        {s.breath && (
+          <div className={`wave wave-${s.breath}`} style={{ animationPlayState: paused ? 'paused' : 'running' }} aria-hidden>
+            <div className="wave-water" style={{ animationDuration: `${s.seconds}s`, height: level === 'in' ? '85%' : '15%' }}>
+              <svg className="wave-crest" viewBox="0 0 200 20" preserveAspectRatio="none">
+                <path d="M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 V20 H0 Z" />
+              </svg>
+            </div>
+          </div>
+        )}
         <p className="routine-label">{s.label}</p>
         {s.detail && <p>{s.detail}</p>}
         <p className="big">{left}s</p>

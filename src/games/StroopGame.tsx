@@ -29,19 +29,18 @@ export default function StroopGame({ onFinish }: GameProps) {
 
   useEffect(() => {
     if (!running) return
-    const id = window.setInterval(() => {
-      setLeft((l) => {
-        if (l > 1) return l - 1
-        window.clearInterval(id)
-        setRunning(false)
-        setDone(true)
-        const { correct, errors, traps, rtSum } = stats.current
-        onFinish(correct, `${errors} erreur(s)`, { correct, errors, traps, rt: correct ? Math.round(rtSum / correct) : 0 })
-        return 0
-      })
-    }, 1000)
+    const id = window.setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000)
     return () => window.clearInterval(id)
-  }, [running, onFinish])
+  }, [running])
+
+  // Fin de partie hors du setLeft : React peut rejouer une fonction de mise à jour (StrictMode) et enregistrer deux fois
+  useEffect(() => {
+    if (!running || left > 0) return
+    setRunning(false)
+    setDone(true)
+    const { correct, errors, traps, rtSum } = stats.current
+    onFinish(correct, `${errors} erreur(s)`, { correct, errors, traps, rt: correct ? Math.round(rtSum / correct) : 0 })
+  }, [running, left, onFinish])
 
   const answer = (k: number) => {
     if (!running) return

@@ -24,8 +24,11 @@ export function GuideList({ guides }: { guides: Guide[] }) {
   )
 }
 
+const fmtDay = (key: string) => new Date(`${key}T12:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+
 export function SleepJournal() {
   const { sleepLogs, addSleepLog } = useStore()
+  const [date, setDate] = useState(todayKey)
   const [bedtime, setBedtime] = useState('23:30')
   const [wake, setWake] = useState('07:30')
   const [quality, setQuality] = useState(3)
@@ -35,7 +38,8 @@ export function SleepJournal() {
 
   return (
     <>
-      <Card title="Ma nuit dernière">
+      <Card title="Noter une nuit">
+        <label>Réveil le<input type="date" value={date} max={todayKey()} onChange={(e) => setDate(e.target.value)} /></label>
         <div className="form-row">
           <label>Coucher<input type="time" value={bedtime} onChange={(e) => setBedtime(e.target.value)} /></label>
           <label>Lever<input type="time" value={wake} onChange={(e) => setWake(e.target.value)} /></label>
@@ -47,7 +51,9 @@ export function SleepJournal() {
             ))}
           </div>
         </label>
-        <button className="btn" onClick={() => addSleepLog({ date: todayKey(), bedtime, wake, quality })}>Enregistrer</button>
+        <button className="btn" disabled={!date} onClick={() => addSleepLog({ date, bedtime, wake, quality })}>
+          {sleepLogs.some((l) => l.date === date) ? 'Remplacer cette nuit' : 'Enregistrer'}
+        </button>
       </Card>
 
       <Section title="7 derniers jours">
@@ -57,8 +63,14 @@ export function SleepJournal() {
               <div className="stat"><span className="stat-value">{avg.toFixed(1)} h</span><span className="muted">Moyenne</span></div>
               <div className="stat"><span className="stat-value">{avgQ.toFixed(1)} / 5</span><span className="muted">Qualité</span></div>
             </div>
-            <div className="bars">
-              {last7.map((l) => <div key={l.date} className="bar" style={{ height: `${Math.min(100, (sleepHours(l) / 10) * 100)}%` }} title={`${l.date} : ${sleepHours(l).toFixed(1)} h`} />)}
+            <div className="chart">
+              <span className="chart-unit muted">Heures de sommeil</span>
+              <div className="chart-y" aria-hidden="true"><span>10</span><span>5</span><span>0</span></div>
+              <div className="bars">
+                {last7.map((l) => <div key={l.date} className="bar" style={{ height: `${Math.min(100, (sleepHours(l) / 10) * 100)}%` }} title={`${fmtDay(l.date)} : ${sleepHours(l).toFixed(1)} h`} />)}
+              </div>
+              <span />
+              <div className="chart-x" aria-hidden="true">{last7.map((l) => <span key={l.date}>{fmtDay(l.date)}</span>)}</div>
             </div>
             {avg < 7 && <p className="warning"><TriangleAlert /> Moins de 7 h en moyenne : risque de baisse de concentration et de réflexes.</p>}
           </>

@@ -120,8 +120,15 @@ textarea { min-height: 80px; resize: vertical; }
 .stat { display: flex; flex-direction: column; gap: 2px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-2); text-align: center; font-size: .78rem; }
 .stat-value { font-size: 1.25rem; font-weight: 700; color: var(--color-text); }
 .stat-value small { font-size: .7rem; font-weight: 500; color: var(--color-muted); }
-.bars { display: flex; align-items: flex-end; gap: 4px; height: 90px; padding: var(--space-2); background: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-border); }
-.bar { flex: 1; background: var(--color-primary); border-radius: 0; opacity: .85; }
+.chart { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; row-gap: 4px; }
+.chart-unit { grid-column: 1 / -1; font-size: .75rem; }
+.chart-y { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 120px; font-size: .7rem; line-height: 1; color: var(--color-muted); }
+.bars, .chart-x { display: flex; justify-content: center; gap: 4px; padding: 0 var(--space-2); }
+.bars { align-items: flex-end; height: 120px; border-left: 1px solid var(--color-border); border-bottom: 1px solid var(--color-muted);
+  background: linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 100% 50%; }
+.bar, .chart-x > span { flex: 1; max-width: 36px; }
+.bar { background: var(--color-primary); }
+.chart-x > span { font-size: .65rem; line-height: 1.15; text-align: center; color: var(--color-muted); overflow-wrap: anywhere; }
 .progress { height: 8px; background: rgba(0,0,0,.08); border-radius: 0; overflow: hidden; }
 .progress > div { height: 100%; background: var(--color-primary); }
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; background: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-border); }
@@ -195,9 +202,16 @@ textarea { min-height: 80px; resize: vertical; }
 /* Routines guidées */
 .routine-steps { text-align: left; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
 .routine-label { font-size: 1.2rem; font-weight: 700; }
-.breath { align-self: center; width: 120px; height: 120px; border-radius: 50%; background: var(--color-primary-soft); border: 3px solid var(--color-primary); transition-property: transform; transition-timing-function: ease-in-out; transform: scale(.6); }
-.breath-in, .breath-hold { transform: scale(1); }
-.breath-out { transform: scale(.6); }
+.wave { position: relative; align-self: center; width: 100%; max-width: 240px; height: 160px; overflow: hidden; background: var(--color-primary-soft); }
+.wave-water { position: absolute; inset: auto 0 0; background: var(--color-primary); animation: none ease-in-out both; animation-play-state: inherit; }
+.wave-in .wave-water { animation-name: wave-rise; }
+.wave-out .wave-water { animation-name: wave-fall; }
+.wave-crest { position: absolute; bottom: 100%; left: 0; width: 200%; height: 14px; margin-bottom: -1px; fill: var(--color-primary); animation: wave-move 2.5s linear infinite; animation-play-state: inherit; }
+.wave-hold .wave-crest { animation-play-state: paused; }
+@keyframes wave-rise { from { height: 15%; } to { height: 85%; } }
+@keyframes wave-fall { from { height: 85%; } to { height: 15%; } }
+@keyframes wave-move { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .wave-crest { animation: none; } }
 
 /* Stroop */
 .stroop-word { font-size: 2.4rem; font-weight: 700; letter-spacing: .04em; padding: var(--space-3) 0; }
@@ -207,7 +221,7 @@ textarea { min-height: 80px; resize: vertical; }
 /* Coins coupés à 45° (haut droit et bas gauche) sur les blocs pleins.
    Les blocs avec bordure restent à angles droits : la bordure ne suivrait pas la coupe. */
 .btn:not(.btn-ghost), .plan-hero, .plan-hero-cta, .plan-usage > div, .card.highlight, .avatar[class*='tier-'],
-.badge, .memory-btn, .reaction-pad, .arena, .situation, .warning {
+.badge, .memory-btn, .reaction-pad, .arena, .situation, .warning, .wave {
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
 .badge, .avatar[class*='tier-'], .btn-small, .plan-usage > div { --cut: 6px; }
