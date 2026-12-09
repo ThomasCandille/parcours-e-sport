@@ -15,7 +15,7 @@ export function IncludedVisitsCard() {
       <Card className="card-locked" onClick={() => navigate('/profil')}>
         <strong>RDV de prévention inclus</strong>
         <p className="muted">Avec {PLANS.pro.label} ({PLANS.pro.price}) : 1 RDV en visio au choix. Avec {PLANS.elite.label} ({PLANS.elite.price}) : kiné, psy et diététicien chaque trimestre.</p>
-        <Badge tone="warning"><Lock /> Voir les formules</Badge>
+        <span className="link"><Lock /> Voir les formules</span>
       </Card>
     )
 
@@ -45,7 +45,7 @@ export function RdvScreen() {
       <Card onClick={() => navigate('/rdv/praticiens')}>
         <strong>Annuaire des praticiens</strong>
         <p className="muted">Kiné, ostéo, psy, diététicien, ophtalmo. Consultations payées directement au praticien.</p>
-        <Badge tone="primary">Rechercher →</Badge>
+        <span className="link">Rechercher</span>
       </Card>
       <Section title="Mes rendez-vous"><MyBookings /></Section>
     </Page>

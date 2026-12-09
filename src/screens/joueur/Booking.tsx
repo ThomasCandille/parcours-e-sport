@@ -1,10 +1,12 @@
-import { ChevronRight, CircleCheck, Star } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { CircleCheck, Star } from 'lucide-react'
+import { Fragment, useMemo, useState } from 'react'
 import { Badge, Card, Empty, Page, Section } from '../../components/ui'
 import { visitQuota } from '../../config/visits'
 import { getPractitioner, isPartner, PRACTITIONERS, slotsFor, SPECIALTIES, type Specialty } from '../../data/practitioners'
 import { useStore } from '../../store/AppStore'
 import { navigate } from '../../store/router'
+
+const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2)
 
 const dayLabel = (d: Date) => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })
 const fullDate = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
@@ -41,18 +43,20 @@ export function Directory({ initial, includedOnly = false }: { initial?: string;
         {list.length === 0 && <Empty>Aucun praticien ne correspond.</Empty>}
         {list.map((p) => (
           <Card key={p.id} onClick={() => navigate(`/rdv/praticien/${p.id}`)}>
-            <div className="row-between">
-              <h3 className="card-title">{p.name}</h3>
-              <span className="muted"><Star /> {p.rating.toFixed(1)}</span>
-            </div>
-            <p className="muted">{p.specialty} · {p.city}</p>
-            <div className="row-between">
-              <div className="chips small">
-                {p.focus.slice(0, 2).map((f) => <Badge key={f}>{f}</Badge>)}
-                {p.visio && <Badge tone="primary">Visio</Badge>}
-                {canUseIncluded(p) && <Badge tone="success">RDV inclus</Badge>}
+            <div className="person">
+              <span className="initials" aria-hidden>{initials(p.name)}</span>
+              <div>
+                <div className="row-between">
+                  <h3 className="card-title">{p.name}</h3>
+                  <span className="muted small"><Star /> {p.rating.toFixed(1)}</span>
+                </div>
+                <p className="muted">{p.specialty} · {p.city}</p>
               </div>
-              <ChevronRight className="card-arrow" aria-hidden />
+            </div>
+            <div className="chips small">
+              {p.focus.slice(0, 2).map((f) => <Badge key={f}>{f}</Badge>)}
+              {p.visio && <Badge tone="primary">Visio</Badge>}
+              {canUseIncluded(p) && <Badge tone="success">RDV inclus</Badge>}
             </div>
           </Card>
         ))}
@@ -111,9 +115,12 @@ export function PractitionerDetail({ id }: { id: string }) {
   return (
     <Page title={p.name} subtitle={`${p.specialty} · ${p.city}`} backTo="/rdv/praticiens">
       <Card>
+        <div className="person">
+          <span className="initials" aria-hidden>{initials(p.name)}</span>
+          <div><strong><Star /> {p.rating.toFixed(1)}</strong><span className="muted small"> / 5 · {p.city === 'Visio uniquement' ? 'Visio uniquement' : p.visio ? 'Cabinet et visio' : 'Au cabinet'}</span></div>
+        </div>
         <p>{p.bio}</p>
         <div className="chips small">{p.focus.map((f) => <Badge key={f}>{f}</Badge>)}</div>
-        <p className="muted"><Star /> {p.rating.toFixed(1)}</p>
       </Card>
 
       {eligible ? (
@@ -156,15 +163,21 @@ export function PractitionerDetail({ id }: { id: string }) {
 
 export function MyBookings() {
   const { bookings, cancelBooking } = useStore()
-  const sorted = [...bookings].sort((a, b) => a.date.localeCompare(b.date))
-  if (sorted.length === 0) return <Empty>Aucun rendez-vous pour l’instant.</Empty>
+  if (bookings.length === 0) return <Empty>Aucun rendez-vous pour l’instant.</Empty>
+  const now = new Date().toISOString()
+  // À venir d'abord (le plus proche en haut), puis les passés (le plus récent en haut)
+  const upcoming = bookings.filter((b) => b.date >= now).sort((a, b) => a.date.localeCompare(b.date))
+  const past = bookings.filter((b) => b.date < now).sort((a, b) => b.date.localeCompare(a.date))
   return (
     <div className="grid">
-      {sorted.map((b) => {
+      {upcoming.length === 0 && <Empty>Aucun rendez-vous à venir.</Empty>}
+      {[...upcoming, ...past].map((b, i) => {
         const p = getPractitioner(b.practitionerId)
-        const past = new Date(b.date) < new Date()
+        const past = b.date < now
         return (
-          <Card key={b.id}>
+          <Fragment key={b.id}>
+          {i === upcoming.length && <p className="day-title">Passés</p>}
+          <Card className={past ? 'past' : ''}>
             <div className="row-between">
               <strong>{p?.name}</strong>
               <Badge tone={past ? 'neutral' : 'success'}>{past ? 'Passé' : 'À venir'}</Badge>
@@ -175,6 +188,7 @@ export function MyBookings() {
             <p className="muted small">Motif : {b.reason}</p>
             {!past && <button className="btn btn-small btn-ghost" onClick={() => cancelBooking(b.id)}>Annuler</button>}
           </Card>
+          </Fragment>
         )
       })}
     </div>

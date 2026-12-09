@@ -5,12 +5,16 @@ import { FEATURES, PLANS, type FeatureId } from '../config/plans'
 import { useStore } from '../store/AppStore'
 import { back, navigate } from '../store/router'
 
+/** Nom de la page où mène le bouton retour, pour savoir où l'on revient. */
+const BACK_LABELS: Record<string, string> = { '/accueil': 'Accueil', '/exercices': 'Programme', '/rdv': 'Praticiens', '/rdv/praticiens': 'Annuaire' }
+const backLabel = (to: string) => BACK_LABELS[to] ?? (DOMAINS[to.slice(1) as Domain]?.label || 'Retour')
+
 export function Page({ title, subtitle, backTo, action, children }: { title: ReactNode; subtitle?: string; backTo?: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section className="page">
       {backTo && (
         <button className="btn btn-ghost btn-small" onClick={() => back(backTo)}>
-          <ArrowLeft /> Retour
+          <ArrowLeft /> {backLabel(backTo)}
         </button>
       )}
       <header className="page-header">

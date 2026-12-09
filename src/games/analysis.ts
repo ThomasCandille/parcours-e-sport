@@ -42,6 +42,9 @@ const fmt = (n: number, d = 0) => n.toLocaleString('fr-FR', { maximumFractionDig
 type Maybe<T> = T | false | undefined
 
 /** Assemble les sections [titre, texte] ; les morceaux de texte vides sont ignorés. */
+/** « 1 erreur », « 3 bonnes annonces » : accorde chaque mot au nombre. */
+export const plural = (n: number, words: string) => `${n} ${words.split(' ').map((w) => (n > 1 ? `${w}s` : w)).join(' ')}`
+
 function insight(i: number, sections: Maybe<[string, ...Maybe<string>[]]>[], tips: Maybe<string>[]): Insight {
   return {
     level: LEVELS[i][0],
@@ -159,7 +162,7 @@ export const ANALYZERS: Record<string, Analyzer> = {
     return insight(
       i,
       [
-        ['Score', s.correct !== undefined ? `${s.correct} bonne(s) annonce(s) sur 6, pour ${r.score} pts.` : `${r.score} pts.`, 'Une bonne réponse rapporte 100 pts, plus 10 pts par seconde gagnée.'],
+        ['Score', s.correct !== undefined ? `${plural(s.correct, 'bonne annonce')} sur 6, pour ${r.score} pts.` : `${r.score} pts.`, 'Une bonne réponse rapporte 100 pts, plus 10 pts par seconde gagnée.'],
         (s.avgTime !== undefined || !!s.timeouts) && [
           'Temps de réponse',
           s.avgTime !== undefined && `Tu réponds en ${fmt(s.avgTime, 1)} s en moyenne${s.avgTime <= 3 ? ', c’est un bon rythme.' : '. Essaie de passer sous 3 s.'}`,
@@ -180,7 +183,7 @@ export const ANALYZERS: Record<string, Analyzer> = {
     return insight(
       i,
       [
-        ['Ta mémoire', `Tu as retenu une suite de ${r.score} annonce(s).`, 'En général, on retient entre 5 et 9 choses d’un coup. Au-delà, on oublie le début.'],
+        ['Ta mémoire', `Tu as retenu une suite de ${plural(r.score, 'annonce')}.`, 'En général, on retient entre 5 et 9 choses d’un coup. Au-delà, on oublie le début.'],
         i >= 2 && ['En match', 'C’est oublier des infos quand plusieurs coéquipiers parlent en même temps.'],
       ],
       [
@@ -196,7 +199,7 @@ export const ANALYZERS: Record<string, Analyzer> = {
     return insight(
       i,
       [
-        ['Score', `${r.score} %.`, s.optimal !== undefined && `${s.optimal} bonne(s) réaction(s) sur 4.`, 'Les meilleures réponses donnent un but commun à l’équipe, au lieu de chercher un coupable.'],
+        ['Score', `${r.score} %.`, s.optimal !== undefined && `${plural(s.optimal, 'bonne réaction')} sur 4.`, 'Les meilleures réponses donnent un but commun à l’équipe, au lieu de chercher un coupable.'],
         !!s.bad && ['Réactions qui énervent', `${s.bad} fois tu as choisi une réaction qui fait monter la tension (répondre mal ou jouer seul).`],
         !!s.partial && ['Réactions qui ne règlent rien', `${s.partial} fois tu as évité la dispute, sans régler le problème.`],
       ],
@@ -215,7 +218,7 @@ ANALYZERS.stroop = (r, ctx) => {
   return insight(
     i,
     [
-      ['Score', `${r.score} bonnes réponses en 30 s${s.errors !== undefined ? `, ${s.errors} erreur(s)` : ''}.`],
+      ['Score', `${r.score} bonnes réponses en 30 s${s.errors !== undefined ? `, ${plural(s.errors, 'erreur')}` : ''}.`],
       [
         'Le piège',
         'Ton cerveau lit le mot plus vite qu’il ne voit la couleur. Il faut donc l’empêcher de lire.',
@@ -234,7 +237,17 @@ ANALYZERS.stroop = (r, ctx) => {
 
 /** Analyse générique par famille d'exercice (routines guidées et quiz). */
 export const KIND_ANALYZERS: Record<'routine' | 'quiz', Analyzer> = {
-  routine: (r) => ({
+  routine: (r) => r.stats?.completed === 0 ? ({
+    ...insight(
+      0,
+      [
+        ['Exercice passé', `Arrêté après ${fmt((r.stats?.seconds ?? 0) / 60, 1)} min.`],
+        ['Le plus important', 'Pas grave : même quelques minutes comptent. La prochaine fois, essaie d’aller jusqu’au bout.'],
+      ],
+      [],
+    ),
+    level: 'Passé',
+  }) : ({
     ...insight(
       0,
       [

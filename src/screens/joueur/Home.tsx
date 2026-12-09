@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check, Flame } from 'lucide-react'
 import { Badge, Card, Locked, Page, Section } from '../../components/ui'
 import { DOMAINS } from '../../config/domains'
 import { getPractitioner } from '../../data/practitioners'
@@ -7,6 +7,16 @@ import { todayKey, useStore } from '../../store/AppStore'
 import { navigate } from '../../store/router'
 import { CheckupResult } from './Checkup'
 import { IncludedVisitsCard } from './Rdv'
+
+/** Nombre de jours d'affilée avec au moins un exercice, jusqu'à aujourd'hui (ou hier si rien encore aujourd'hui). */
+function streakDays(days: string[]) {
+  const set = new Set(days)
+  const d = new Date(`${todayKey()}T12:00Z`)
+  if (!set.has(todayKey())) d.setUTCDate(d.getUTCDate() - 1)
+  let n = 0
+  while (set.has(d.toISOString().slice(0, 10))) { n++; d.setUTCDate(d.getUTCDate() - 1) }
+  return n
+}
 
 export function Home() {
   const { userName, bookings, results, checkups, hasFeature } = useStore()
@@ -17,6 +27,7 @@ export function Home() {
 
   const program = dailyProgram(lastCheckup?.scores, hasFeature, today)
   const doneCount = program.filter((g) => doneToday.has(g.id)).length
+  const streak = streakDays(results.map((r) => r.date.slice(0, 10)))
 
   return (
     <Page title={`Salut ${userName}`} subtitle="Ton parcours du jour">
@@ -28,12 +39,18 @@ export function Home() {
         <Card className="highlight" onClick={() => navigate('/bilan')}>
           <strong>Fais ton bilan initial</strong>
           <p className="muted">10 questions, 2 minutes : on identifie le domaine à travailler en priorité et on adapte ton programme.</p>
-          <Badge tone="primary">Commencer →</Badge>
+          <span className="link">Commencer</span>
         </Card>
       )}
 
       <Section title={`Programme du jour · ${doneCount}/${program.length}`}>
         <div className="progress"><div style={{ width: `${(doneCount / program.length) * 100}%` }} /></div>
+        {doneCount === program.length && (
+          <Card className="highlight" onClick={() => navigate('/exercices')}>
+            <strong><Check /> Programme du jour terminé, bravo !</strong>
+            <p className="muted">{streak > 1 ? <><Flame /> {streak} jours d’affilée. </> : ''}Envie d’aller plus loin ? Choisis un exercice bonus dans le Programme.</p>
+          </Card>
+        )}
         <div className="checklist">
           {program.map((g) => {
             const d = DOMAINS[g.domain]

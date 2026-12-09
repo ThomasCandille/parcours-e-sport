@@ -5,7 +5,7 @@ import { Logo } from './Logo'
 import { PLANS } from '../config/plans'
 import { useStore } from '../store/AppStore'
 import { navigate } from '../store/router'
-import { ROLE_LABELS, type Role } from '../store/types'
+import type { Role } from '../store/types'
 
 export interface NavItem {
   path: string
@@ -30,7 +30,7 @@ export const NAV: Record<Role, NavItem[]> = {
 }
 
 export function Layout({ section, children }: { section: string; children: ReactNode }) {
-  const { role, setRole, tier } = useStore()
+  const { role, tier } = useStore()
   const items = NAV[role]
 
   return (
@@ -40,22 +40,6 @@ export function Layout({ section, children }: { section: string; children: React
           <Logo size={30} />
           <span>Clutch</span>
         </button>
-        <select
-          className="role-select"
-          aria-label="Changer de rôle"
-          value={role}
-          onChange={(e) => {
-            const r = e.target.value as Role
-            setRole(r)
-            navigate(NAV[r][0].path)
-          }}
-        >
-          {(Object.keys(ROLE_LABELS) as Role[]).map((r) => (
-            <option key={r} value={r}>
-              {ROLE_LABELS[r]}
-            </option>
-          ))}
-        </select>
         {role === 'joueur' && (
           <button className={`avatar tier-${tier}`} aria-label={`Formule ${PLANS[tier].label}`} onClick={() => navigate('/profil')}>
             {PLANS[tier].label}
