@@ -42,11 +42,16 @@ export function DomainScreen({ domain }: { domain: Domain }) {
             return (
               <Card key={g.id} onClick={() => navigate(`/${domain}/${g.id}`)} className={open ? '' : 'card-locked'}>
                 <div className="row-between">
-                  <h3 className="card-title">{doneToday.has(g.id) && <Check />} {g.title}</h3>
+                  <h3 className="card-title">{g.title}</h3>
                   {!open && <Badge tone="warning"><Lock /> {PLANS.pro.label}</Badge>}
                 </div>
                 <p className="muted">{g.description}</p>
-                {last && <p className="small">Dernier : {last.score} {g.unit}</p>}
+                {(last || doneToday.has(g.id)) && (
+                  <div className="row-between">
+                    <span className="small">{last && `Dernier : ${last.score} ${g.unit}`}</span>
+                    {doneToday.has(g.id) && <Badge tone="success">Fait aujourd’hui</Badge>}
+                  </div>
+                )}
               </Card>
             )
           })}
@@ -60,10 +65,10 @@ export function DomainScreen({ domain }: { domain: Domain }) {
       {spec && (
         <Card onClick={() => navigate(`/rdv/praticiens?s=${encodeURIComponent(spec.s)}`)}>
           <p>{spec.text}</p>
-          <Badge tone="primary">Prendre RDV →</Badge>
+          <span className="link">Prendre RDV</span>
         </Card>
       )}
-      <p className="muted small"><Lightbulb /> {d.tip}</p>
+      <Card className="tip"><Lightbulb /> <span><strong>Conseil · </strong>{d.tip}</span></Card>
     </Page>
   )
 }
@@ -73,6 +78,7 @@ export function ExercisesHub() {
   const { results, hasFeature, checkups } = useStore()
   const today = todayKey()
   const last = checkups.at(-1)
+  const prio = last && DOMAIN_ORDER.reduce((a, b) => (last.scores[b] < last.scores[a] ? b : a))
 
   return (
     <Page title="Programme" subtitle="5 domaines pour jouer mieux et plus longtemps.">
@@ -89,14 +95,15 @@ export function ExercisesHub() {
           const open = games.filter((g) => !g.feature || hasFeature(g.feature)).length
           const done = new Set(results.filter((r) => r.date.startsWith(today)).map((r) => r.gameId))
           const doneCount = games.filter((g) => done.has(g.id)).length
+          const isPrio = id === prio
           return (
-            <Card key={id} onClick={() => navigate(`/${id}`)}>
-              <div className="row-between">
-                <h3 className="card-title"><DomainLabel domain={id} /></h3>
-                {last && <Badge tone={last.scores[id] < 50 ? 'warning' : 'success'}>Bilan {last.scores[id]}/100</Badge>}
+            <Card key={id} onClick={() => navigate(`/${id}`)} className={isPrio ? 'highlight accent' : ''}>
+              <div className="row-between wrap">
+                <h3 className="card-title nowrap"><DomainLabel domain={id} /></h3>
+                {last && <Badge tone={isPrio ? 'warning' : last.scores[id] >= 75 ? 'success' : 'neutral'}>{isPrio ? 'À travailler · ' : 'Bilan '}{last.scores[id]}/100</Badge>}
               </div>
               <p className="muted">{d.subtitle}</p>
-              <p className="small">{open} / {games.length} exercices débloqués · {doneCount} fait(s) aujourd’hui</p>
+              <p className="small">{open} / {games.length} exercices débloqués · {doneCount ? `${doneCount} fait${doneCount > 1 ? 's' : ''} aujourd’hui` : 'aucun fait aujourd’hui'}</p>
             </Card>
           )
         })}

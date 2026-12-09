@@ -1,5 +1,5 @@
 import { Lightbulb } from 'lucide-react'
-import { ANALYZERS, KIND_ANALYZERS, regularityLabel, trend } from '../games/analysis'
+import { ANALYZERS, KIND_ANALYZERS, plural, regularityLabel, trend } from '../games/analysis'
 import type { GameMeta } from '../games/registry'
 import { todayKey, useStore } from '../store/AppStore'
 import { sleepHours } from '../screens/joueur/sleep'
@@ -24,7 +24,7 @@ export function ResultAnalysis({ game }: { game: GameMeta }) {
     mine.length > 1 && t.lastVsAvg !== 0 && ['Par rapport à ta moyenne', `Ta dernière partie est ${t.lastVsAvg > 0 ? 'meilleure' : 'moins bonne'} que ta moyenne (${signed(t.lastVsAvg)}).`] as [string, string],
     mine.length > 1 && ['Progression', t.progress === null ? 'Encore quelques parties et tu verras ta progression (il en faut 8).' : t.progress > 0 ? `Tu progresses : ${signed(t.progress)} sur tes 5 dernières parties, par rapport aux 5 d’avant.` : t.progress < 0 ? `Petite baisse (${signed(t.progress)}) sur tes 5 dernières parties. Fatigue ? Pas assez joué ?` : 'Niveau stable sur tes 10 dernières parties.'] as [string, string],
     t.variation !== null && t.variation >= 20 && ['Régularité', 'Tes scores changent beaucoup d’une partie à l’autre. Joue toujours au même moment, après l’échauffement, pour mieux comparer.'] as [string, string],
-    ['Cette semaine', `${t.weekCount} partie(s) ces 7 derniers jours${t.weekCount < 3 ? '. Essaie d’en faire au moins 3 par semaine.' : '.'}`] as [string, string],
+    ['Cette semaine', `${plural(t.weekCount, 'partie')} ces 7 derniers jours${t.weekCount < 3 ? '. Essaie d’en faire au moins 3 par semaine.' : '.'}`] as [string, string],
   ].filter((x): x is [string, string] => !!x)
 
   return (
@@ -65,12 +65,15 @@ export function ResultAnalysis({ game }: { game: GameMeta }) {
             <span className="muted">Régularité</span>
           </div>
         </div>
-        {progress.map(([title, text]) => (
-          <div key={title} className="result-section">
-            <h4>{title}</h4>
-            <p>{text}</p>
-          </div>
-        ))}
+        <details className="more">
+          <summary>Voir le détail</summary>
+          {progress.map(([title, text]) => (
+            <div key={title} className="result-section">
+              <h4>{title}</h4>
+              <p>{text}</p>
+            </div>
+          ))}
+        </details>
       </Card>
       <p className="muted small">Repères indicatifs pour t’entraîner, pas un diagnostic médical.</p>
     </Section>

@@ -1,3 +1,4 @@
+import { plural } from './analysis'
 import { useEffect, useRef, useState } from 'react'
 import type { GameProps } from './types'
 
@@ -22,7 +23,7 @@ export default function GoNoGoGame({ onFinish }: GameProps) {
       setStim(null)
       const pct = Math.round((score.current.ok / TOTAL) * 100)
       const { errors, commission, omission, rtSum, rtN } = score.current
-      onFinish(pct, `${errors} erreur(s)`, { commission, omission, rt: rtN ? Math.round(rtSum / rtN) : 0 })
+      onFinish(pct, plural(errors, 'erreur'), { commission, omission, rt: rtN ? Math.round(rtSum / rtN) : 0 })
       return
     }
     answered.current = false

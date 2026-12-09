@@ -10,7 +10,7 @@ export function GuideList({ guides }: { guides: Guide[] }) {
   return (
     <div className="grid">
       {guides.map((g) => (
-        <Card key={g.id} onClick={() => setOpen(open === g.id ? null : g.id)}>
+        <Card key={g.id} className={open === g.id ? 'expandable open' : 'expandable'} onClick={() => setOpen(open === g.id ? null : g.id)}>
           <h3 className="card-title">{g.title}</h3>
           <p className="muted">{g.summary}</p>
           {open === g.id && (
@@ -80,7 +80,14 @@ export function SleepJournal() {
       <Section title="Analyse avancée">
         <Locked feature="sleep.analysis">
           <Card>
-            <p>Régularité : <strong>{last7.length >= 3 ? 'correcte' : 'données insuffisantes'}</strong></p>
+            {last7.length >= 3 ? (
+              <p>Régularité : <strong>correcte</strong></p>
+            ) : (
+              <>
+                <p>Note encore <strong>{3 - last7.length} nuit{3 - last7.length > 1 ? 's' : ''}</strong> pour lancer l’analyse.</p>
+                <div className="progress"><div style={{ width: `${(last7.length / 3) * 100}%` }} /></div>
+              </>
+            )}
             <p className="muted">Corrélation sommeil / temps de réaction, heure de coucher idéale et alertes de fatigue avant les compétitions.</p>
           </Card>
         </Locked>

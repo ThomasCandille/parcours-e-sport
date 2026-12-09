@@ -44,10 +44,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; }
 .brand { min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; background: none; border: 0; padding: 0; color: inherit;
   font-family: var(--font-display); font-weight: 800; font-size: 1rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; }
 .brand .logo { flex-shrink: 0; }
-/* sur téléphone, pas la place pour le nom à côté du sélecteur : le logo seul */
-@media (max-width: 420px) { .brand > span { display: none; } }
 .brand span span { color: var(--color-primary-text); }
-.role-select { margin-left: auto; flex-shrink: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 6px 8px; font-size: 14px; font-weight: 500; }
+.topbar .avatar { margin-left: auto; }
+.role-select { flex-shrink: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 6px 8px; font-size: 14px; font-weight: 500; }
 .avatar { flex-shrink: 0; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-ink); padding: 5px 8px;
   font-size: 10px; line-height: 1; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
 .content { flex: 1; padding: var(--space-2) var(--space-3) calc(112px + env(safe-area-inset-bottom)); }
@@ -88,8 +87,27 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; }
 /* Cartes */
 .card { display: flex; flex-direction: column; gap: 6px; text-align: left; width: 100%; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
 .card-clickable:active { transform: scale(.99); }
-.card-arrow { flex: none; color: var(--color-primary-text); }
+/* Chevron sur toute carte cliquable (sauf les cartes exercice, qui ont leur case à cocher) */
+.card-clickable:not(.exercise) { position: relative; padding-right: 40px; }
+.card-clickable:not(.exercise)::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px;
+  border: solid var(--color-primary-text); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+/* Carte dépliable : chevron vers le bas, vers le haut une fois ouverte */
+.card-clickable.expandable::after { top: 24px; transform: rotate(135deg); }
+.card-clickable.expandable.open::after { top: 28px; transform: rotate(-45deg); }
+.card.past { opacity: .65; }
+.initials { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; background: var(--color-jade-tint); color: var(--color-primary-text);
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.person > div { min-width: 0; flex: 1; }
+.tip { flex-direction: row; gap: 10px; align-items: flex-start; font-size: 14px; }
+.tip > .lucide { flex: none; color: var(--color-primary-text); margin-top: 2px; }
+details.more > summary { cursor: pointer; color: var(--color-primary-text); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; padding-top: var(--space-2); }
+details.more[open] > summary { margin-bottom: 4px; }
+.mini-stats.labeled { flex-wrap: wrap; gap: 6px var(--space-3); }
+.day-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--color-muted); margin-top: 4px; }
 .card-title { font-size: 16px; line-height: 22px; }
+.nowrap { white-space: nowrap; }
+.row-between.wrap { flex-wrap: wrap; }
 .card.highlight { background: var(--color-primary-soft); border-color: transparent; border-left: 3px solid var(--color-cyan); }
 .card.highlight.accent { background: var(--color-orange-soft); border-left-color: var(--color-orange); }
 .card.done { border-left: 3px solid var(--color-cyan); }

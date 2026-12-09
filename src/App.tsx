@@ -11,6 +11,8 @@ import { RdvScreen } from './screens/joueur/Rdv'
 import { Team, TeamPlanning } from './screens/manager/Team'
 import { Profile } from './screens/Profile'
 
+const MANAGER_ONLY = ['equipe', 'planning']
+
 /** Écran pour un chemin ; null si la route est inconnue (ex. ancienne route enregistrée). */
 function screenFor([section, a, b]: string[]) {
   if (isDomain(section)) return a ? <GameScreen key={a} id={a} backTo={`/${section}`} /> : <DomainScreen key={section} domain={section} />
@@ -39,7 +41,9 @@ function screenFor([section, a, b]: string[]) {
 function Shell() {
   const path = useRoute()
   const { role } = useStore()
-  const found = path.length ? screenFor(path) : null
+  // Équipe et Planning réservés au manager ; le manager n'a que ses écrans et le profil
+  const allowed = (s: string) => (role === 'manager') === MANAGER_ONLY.includes(s) || s === 'profil'
+  const found = path.length && allowed(path[0]) ? screenFor(path) : null
   const section = found ? path[0] : NAV[role][0].path
   return <Layout section={section}>{found ?? screenFor([section])}</Layout>
 }

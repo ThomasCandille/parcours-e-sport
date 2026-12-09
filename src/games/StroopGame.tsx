@@ -1,3 +1,4 @@
+import { plural } from './analysis'
 import { Check, Timer } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { GameProps } from './types'
@@ -39,7 +40,7 @@ export default function StroopGame({ onFinish }: GameProps) {
     setRunning(false)
     setDone(true)
     const { correct, errors, traps, rtSum } = stats.current
-    onFinish(correct, `${errors} erreur(s)`, { correct, errors, traps, rt: correct ? Math.round(rtSum / correct) : 0 })
+    onFinish(correct, plural(errors, 'erreur'), { correct, errors, traps, rt: correct ? Math.round(rtSum / correct) : 0 })
   }, [running, left, onFinish])
 
   const answer = (k: number) => {

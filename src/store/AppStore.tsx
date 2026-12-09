@@ -44,6 +44,8 @@ interface Store extends AppState {
   addCheckup: (scores: Checkup['scores']) => void
   hasFeature: (f: FeatureId) => boolean
   reset: () => void
+  /** remplace toutes les données (import d'une sauvegarde) */
+  importState: (s: AppState) => void
 }
 
 const Ctx = createContext<Store | null>(null)
@@ -79,6 +81,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       addCheckup: (scores) => patch((s) => ({ checkups: [...s.checkups, { date: new Date().toISOString(), scores }] })),
       hasFeature: (f) => tierAllows(state.tier, FEATURES[f].tier),
       reset: () => setState(DEFAULT_STATE),
+      importState: (s) => setState({ ...DEFAULT_STATE, ...s }),
     }),
     [state, patch],
   )

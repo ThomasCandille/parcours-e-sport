@@ -10,7 +10,8 @@ export interface TeamPlayer {
 }
 
 // Joueurs fictifs de l'équipe gérée par le coach.
-export const TEAM_NAME = 'Team Nova · Valorant (Premier, div. Contender)'
+export const TEAM_NAME = 'Team Nova'
+export const TEAM_LEAGUE = 'Valorant · Premier, div. Contender'
 
 export const TEAM: TeamPlayer[] = [
   { id: 't1', pseudo: 'Kaze', role: 'IGL · Contrôleur (Omen)', sleepAvg: 7.4, reactionAvg: 231, commScore: 88, status: 'ok', note: 'Bons appels en retake, à garder' },

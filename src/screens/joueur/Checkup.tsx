@@ -1,9 +1,9 @@
 import { CircleCheck } from 'lucide-react'
 import { useState } from 'react'
-import { Badge, Card, DomainLabel, Locked, Page, Section } from '../../components/ui'
+import { Card, DomainLabel, Locked, Page, Section } from '../../components/ui'
 import { DOMAIN_ORDER, DOMAINS, type Domain } from '../../config/domains'
-import { gamesOf } from '../../games/registry'
-import { useStore } from '../../store/AppStore'
+import { dailyProgram } from '../../games/registry'
+import { todayKey, useStore } from '../../store/AppStore'
 import { navigate } from '../../store/router'
 import type { Checkup } from '../../store/types'
 
@@ -36,7 +36,10 @@ export function scoreCheckup(answers: number[]): Checkup['scores'] {
 const weakest = (s: Checkup['scores']) => DOMAIN_ORDER.reduce((a, b) => (s[b] < s[a] ? b : a))
 
 export function CheckupResult({ checkup, previous }: { checkup: Checkup; previous?: Checkup }) {
+  const { hasFeature } = useStore()
   const prio = weakest(checkup.scores)
+  // même exercice que celui du programme du jour pour ce domaine
+  const first = dailyProgram(checkup.scores, hasFeature, todayKey()).find((g) => g.domain === prio)!
   return (
     <>
       <Card>
@@ -52,10 +55,10 @@ export function CheckupResult({ checkup, previous }: { checkup: Checkup; previou
           )
         })}
       </Card>
-      <Card className="highlight accent" onClick={() => navigate(`/${prio}`)}>
+      <Card className="highlight accent" onClick={() => navigate(`/${prio}/${first.id}`)}>
         <strong>Ta priorité : {DOMAINS[prio].label}</strong>
-        <p className="muted">Commence par « {gamesOf(prio)[0].title} », puis fais un exercice de ce domaine chaque jour.</p>
-        <Badge tone="primary">Y aller →</Badge>
+        <p className="muted">Commence par « {first.title} », puis fais un exercice de ce domaine chaque jour.</p>
+        <span className="link">Commencer l’exercice</span>
       </Card>
     </>
   )
