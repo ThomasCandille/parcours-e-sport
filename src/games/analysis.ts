@@ -203,7 +203,7 @@ export const ANALYZERS: Record<string, Analyzer> = {
       [
         !!s.bad && 'Avant de parler au vocal, demande-toi : est-ce que ça aide pour le prochain round ?',
         !!s.partial && 'Ne rien dire ne règle rien. Propose quelque chose : une pause, un plan, un débrief.',
-        i >= 2 && 'Un psy du sport peut t’aider avec le tilt : va voir l’onglet RDV.',
+        i >= 2 && 'Un psy du sport peut t’aider avec le tilt : va voir l’onglet Praticiens.',
       ],
     )
   },

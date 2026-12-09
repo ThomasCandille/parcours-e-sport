@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CalendarDays, ClipboardList, Dumbbell, House, Star, Stethoscope, Users, type LucideIcon } from 'lucide-react'
+import { CalendarCheck, CalendarDays, ClipboardList, House, ShieldPlus, User, Users, type LucideIcon } from 'lucide-react'
 import { DOMAIN_ORDER } from '../config/domains'
 import { Logo } from './Logo'
 import { PLANS } from '../config/plans'
@@ -18,9 +18,9 @@ export interface NavItem {
 export const NAV: Record<Role, NavItem[]> = {
   joueur: [
     { path: 'accueil', label: 'Accueil', icon: House, match: ['bilan'] },
-    { path: 'exercices', label: 'Exercices', icon: Dumbbell, match: DOMAIN_ORDER },
-    { path: 'rdv', label: 'RDV', icon: Stethoscope },
-    { path: 'profil', label: 'Ma formule', icon: Star },
+    { path: 'exercices', label: 'Programme', icon: CalendarCheck, match: DOMAIN_ORDER },
+    { path: 'rdv', label: 'Praticiens', icon: ShieldPlus },
+    { path: 'profil', label: 'Profil', icon: User },
   ],
   manager: [
     { path: 'equipe', label: 'Équipe', icon: Users },
@@ -36,9 +36,9 @@ export function Layout({ section, children }: { section: string; children: React
   return (
     <div className="app">
       <header className="topbar">
-        <button className="brand" aria-label="Parcours E-sport, accueil" onClick={() => navigate(items[0].path)}>
+        <button className="brand" aria-label="CLUTCH, accueil" onClick={() => navigate(items[0].path)}>
           <Logo size={30} />
-          <span>Parcours <span>E-sport</span></span>
+          <span>Clutch</span>
         </button>
         <select
           className="role-select"

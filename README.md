@@ -1,4 +1,4 @@
-# Parcours E-sport
+# CLUTCH (Parcours E-sport)
 
 Prototype d'application web mobile : le « Doctolib de l'e-sport » + un espace d'entraînement quotidien
 (santé/sommeil, nutrition, communication, réflexes) pour les joueurs compétitifs.
@@ -27,10 +27,10 @@ Application freemium de santé préventive et de préparation à la performance 
 
 | Rôle | Écrans |
 | --- | --- |
-| Joueur | Accueil (bilan, programme du jour), Exercices (5 domaines), RDV (prévention incluse + annuaire), Ma formule |
+| Joueur | Accueil (bilan, programme du jour), Programme (5 domaines), Praticiens (prévention incluse + annuaire), Profil (formule) |
 | Coach | Tableau de bord d'équipe, planning (exercices collectifs), Pack équipe |
 
-Le rôle se change dans la barre du haut. La formule (Découverte / Pro / Élite) se change dans **Ma formule** pour simuler le contenu débloqué.
+Le rôle se change dans la barre du haut. La formule (Découverte / Pro / Élite) se change dans **Profil** pour simuler le contenu débloqué.
 
 ### Parcours joueur
 

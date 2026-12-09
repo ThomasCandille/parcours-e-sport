@@ -1,4 +1,4 @@
-/** Logo Parcours E-sport (prend la couleur du texte). */
+/** Logomark X de CLUTCH (prend la couleur du texte). */
 export function Logo({ size = 24 }: { size?: number }) {
   return (
     <svg className="logo" width={size} height={size} viewBox="0 0 164 163" fill="currentColor" aria-hidden>
