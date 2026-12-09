@@ -40,7 +40,7 @@ export function IncludedVisitsCard() {
 
 export function RdvScreen() {
   return (
-    <Page title="Rendez-vous" subtitle="Prévention incluse et consultations">
+    <Page title="Praticiens" subtitle="Tes rendez-vous, la prévention incluse et l’annuaire">
       <IncludedVisitsCard />
       <Card onClick={() => navigate('/rdv/praticiens')}>
         <strong>Annuaire des praticiens</strong>

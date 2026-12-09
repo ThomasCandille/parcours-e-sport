@@ -1,11 +1,11 @@
 {
-  "name": "Parcours E-sport",
-  "short_name": "Parcours",
-  "description": "Santé, nutrition et entraînement pour joueurs compétitifs.",
+  "name": "CLUTCH",
+  "short_name": "CLUTCH",
+  "description": "Santé préventive et préparation à la performance pour les joueurs compétitifs.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fffbf3",
-  "theme_color": "#140822",
+  "background_color": "#f9fafa",
+  "theme_color": "#f9fafa",
   "lang": "fr",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },

@@ -75,7 +75,7 @@ export function ExercisesHub() {
   const last = checkups.at(-1)
 
   return (
-    <Page title="Exercices" subtitle="5 domaines pour jouer mieux et plus longtemps.">
+    <Page title="Programme" subtitle="5 domaines pour jouer mieux et plus longtemps.">
       {!last && (
         <Card className="highlight" onClick={() => navigate('/bilan')}>
           <strong>Commence par ton bilan</strong>

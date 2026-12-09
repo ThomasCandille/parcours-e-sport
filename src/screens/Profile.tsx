@@ -30,7 +30,7 @@ export function Profile() {
     )
 
   return (
-    <Page title="Ma formule" subtitle="Prototype : change de formule pour simuler ce qui est débloqué.">
+    <Page title="Profil" subtitle="Ta formule. Prototype : change-la pour simuler ce qui est débloqué.">
       <PlanSummary onUpgrade={next ? () => setPending(next) : undefined} />
 
       <ConfirmDialog
