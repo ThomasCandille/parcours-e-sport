@@ -1,8 +1,8 @@
 import { Check } from 'lucide-react'
 import { Badge, Card, Locked, Page, Section } from '../../components/ui'
-import { DOMAINS, DOMAIN_ORDER } from '../../config/domains'
+import { DOMAINS } from '../../config/domains'
 import { getPractitioner } from '../../data/practitioners'
-import { GAMES, gamesOf } from '../../games/registry'
+import { GAMES, dailyProgram } from '../../games/registry'
 import { todayKey, useStore } from '../../store/AppStore'
 import { navigate } from '../../store/router'
 import { CheckupResult } from './Checkup'
@@ -15,12 +15,7 @@ export function Home() {
   const today = todayKey()
   const doneToday = new Set(results.filter((r) => r.date.startsWith(today)).map((r) => r.gameId))
 
-  // Programme du jour : 1 exercice par domaine, en commençant par la priorité du bilan.
-  const order = lastCheckup ? [...DOMAIN_ORDER].sort((a, b) => lastCheckup.scores[a] - lastCheckup.scores[b]) : DOMAIN_ORDER
-  const program = order.map((d) => {
-    const open = gamesOf(d).filter((g) => !g.feature || hasFeature(g.feature))
-    return open.find((g) => !doneToday.has(g.id)) ?? open[0]
-  })
+  const program = dailyProgram(lastCheckup?.scores, hasFeature, today)
   const doneCount = program.filter((g) => doneToday.has(g.id)).length
 
   return (

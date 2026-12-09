@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { Domain } from '../config/domains'
+import { DOMAIN_ORDER, type Domain } from '../config/domains'
 import type { FeatureId } from '../config/plans'
 import AimGame from './AimGame'
 import CalloutQuiz from './CalloutQuiz'
@@ -68,3 +68,14 @@ export const GAMES: GameMeta[] = LIST.map((g) => ({ ...g, feature: g.free ? unde
 
 export const getGame = (id: string) => GAMES.find((g) => g.id === id)
 export const gamesOf = (d: Domain) => GAMES.filter((g) => g.domain === d)
+
+/** Programme du jour : 1 exercice par domaine, en commençant par la priorité du bilan.
+ *  Fixe pour la journée (sinon l'exercice fait serait remplacé et jamais coché), et change chaque jour. */
+export function dailyProgram(scores: Record<Domain, number> | undefined, hasFeature: (f: FeatureId) => boolean, day: string) {
+  const dayNumber = Math.floor(Date.parse(day) / 86_400_000)
+  const order = scores ? [...DOMAIN_ORDER].sort((a, b) => scores[a] - scores[b]) : DOMAIN_ORDER
+  return order.map((d) => {
+    const open = gamesOf(d).filter((g) => !g.feature || hasFeature(g.feature))
+    return open[dayNumber % open.length]
+  })
+}
