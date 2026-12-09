@@ -1,4 +1,4 @@
-import { CircleCheck, Star } from 'lucide-react'
+import { ChevronRight, CircleCheck, Star } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Badge, Card, Empty, Page, Section } from '../../components/ui'
 import { visitQuota } from '../../config/visits'
@@ -46,10 +46,13 @@ export function Directory({ initial, includedOnly = false }: { initial?: string;
               <span className="muted"><Star /> {p.rating.toFixed(1)}</span>
             </div>
             <p className="muted">{p.specialty} · {p.city}</p>
-            <div className="chips small">
-              {p.focus.slice(0, 2).map((f) => <Badge key={f}>{f}</Badge>)}
-              {p.visio && <Badge tone="primary">Visio</Badge>}
-              {canUseIncluded(p) && <Badge tone="success">RDV inclus</Badge>}
+            <div className="row-between">
+              <div className="chips small">
+                {p.focus.slice(0, 2).map((f) => <Badge key={f}>{f}</Badge>)}
+                {p.visio && <Badge tone="primary">Visio</Badge>}
+                {canUseIncluded(p) && <Badge tone="success">RDV inclus</Badge>}
+              </div>
+              <ChevronRight className="card-arrow" aria-hidden />
             </div>
           </Card>
         ))}

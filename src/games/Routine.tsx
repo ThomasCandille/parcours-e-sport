@@ -32,6 +32,7 @@ export function makeRoutine(steps: Step[]): ComponentType<GameProps> {
     const [left, setLeft] = useState(0)
     const [paused, setPaused] = useState(false)
     const [doneSecs, setDoneSecs] = useState(0)
+    const [skipped, setSkipped] = useState(false)
     const running = i >= 0 && i < steps.length
 
     useEffect(() => {
@@ -47,14 +48,22 @@ export function makeRoutine(steps: Step[]): ComponentType<GameProps> {
     }, [running, paused, left, i])
 
     useEffect(() => {
-      if (i === steps.length) onFinish(Math.max(1, Math.round(doneSecs / 60)), `${steps.length} étapes`, { seconds: doneSecs, completed: 1 })
-    }, [i, doneSecs, onFinish])
+      if (i === steps.length) onFinish(Math.max(1, Math.round(doneSecs / 60)), skipped ? 'Exercice passé' : `${steps.length} étapes`, { seconds: doneSecs, completed: skipped ? 0 : 1 })
+    }, [i, doneSecs, skipped, onFinish])
 
     const start = () => {
       setDoneSecs(0)
+      setSkipped(false)
       setPaused(false)
       setI(0)
       setLeft(steps[0].seconds)
+    }
+
+    // Va directement à la fin en comptant seulement le temps réellement fait
+    const skip = () => {
+      setDoneSecs((d) => d + steps[i].seconds - left)
+      setSkipped(true)
+      setI(steps.length)
     }
 
     if (i === -1)
@@ -69,7 +78,7 @@ export function makeRoutine(steps: Step[]): ComponentType<GameProps> {
       return (
         <div className="game">
           <p className="big"><CircleCheck /></p>
-          <p>Routine terminée en {fmt(doneSecs)}. Bien joué !</p>
+          <p>{skipped ? `Exercice passé après ${fmt(doneSecs)}.` : `Routine terminée en ${fmt(doneSecs)}. Bien joué !`}</p>
           <button className="btn" onClick={start}>Refaire</button>
         </div>
       )
@@ -97,6 +106,7 @@ export function makeRoutine(steps: Step[]): ComponentType<GameProps> {
           <button className="btn btn-ghost btn-small" onClick={() => setPaused(!paused)}>{paused ? 'Reprendre' : 'Pause'}</button>
           <button className="btn btn-ghost btn-small" onClick={() => setLeft(1)}>Étape suivante</button>
         </div>
+        <button className="btn btn-ghost btn-small" onClick={skip}>Passer l’exercice</button>
       </div>
     )
   }

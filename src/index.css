@@ -88,6 +88,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; }
 /* Cartes */
 .card { display: flex; flex-direction: column; gap: 6px; text-align: left; width: 100%; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
 .card-clickable:active { transform: scale(.99); }
+.card-arrow { flex: none; color: var(--color-primary-text); }
 .card-title { font-size: 16px; line-height: 22px; }
 .card.highlight { background: var(--color-primary-soft); border-color: transparent; border-left: 3px solid var(--color-cyan); }
 .card.highlight.accent { background: var(--color-orange-soft); border-left-color: var(--color-orange); }
