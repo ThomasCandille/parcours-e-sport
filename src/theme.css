@@ -1,57 +1,63 @@
 /*
- * Thème de l'application, d'après la charte graphique.
- * Couleurs dominantes : blanc cassé et bleu nuit. Accents : cyan et orange.
- * Police : Syne (Google Fonts, chargée dans index.html).
+ * Thème de l'application, d'après le design system mobile CLUTCH (Figma).
+ * Fonds clairs (#F9FAFA / blanc), Nuit pour les titres et actions fortes, Jade pour santé et progrès, Or pour énergie et premium.
+ * Polices : Syne (titres) et DM Sans (texte et interface), chargées dans index.html.
  */
 :root {
-  --font: 'Syne', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Syne', var(--font);
 
-  /* Charte */
-  --color-ink: #140822;    /* bleu nuit */
-  --color-cream: #fffbf3;  /* blanc cassé */
-  --color-cyan: #5ab5a5;
-  --color-orange: #ffbe00;
-  --gradient-cyan: linear-gradient(160deg, var(--color-ink) 30%, var(--color-cyan));
-  --gradient-orange: linear-gradient(160deg, var(--color-ink) 30%, var(--color-orange));
+  /* Palette */
+  --color-ink: #14061f;    /* brand/night */
+  --color-cream: #fffcf5;  /* crème des dégradés */
+  --color-cyan: #58b5a7;   /* brand/jade */
+  --color-orange: #ffbf00; /* brand/gold */
+  --color-jade-tint: #e5f4f1;
+  --color-gold-tint: #fff4cc;
+  /* Dégradé signature : bandes Nuit → Jade → Crème */
+  --gradient-signature: linear-gradient(100deg, var(--color-ink) 15%, #2c5e5a 55%, var(--color-cyan) 100%);
+  --gradient-cyan: var(--gradient-signature);
+  --gradient-orange: linear-gradient(100deg, var(--color-ink) 25%, #5a4a12 70%, #b88a0a 100%);
 
-  --color-bg: var(--color-cream);
-  --color-surface: #ffffff;
+  --color-bg: #f9fafa;       /* bg/app */
+  --color-surface: #ffffff;  /* bg/card */
+  --color-subtle: #f1f3f4;   /* bg/subtle */
   --color-text: var(--color-ink);
-  --color-muted: #5f566b;
-  --color-border: #ebe4d6;
-  --color-chip: #f3ede2;
+  --color-muted: #5d5866;
+  --color-border: #e3e6e8;
+  --color-chip: var(--color-subtle);
 
-  --color-header: var(--color-ink);
-  --color-header-text: var(--color-cream);
+  --color-header: var(--color-bg);
+  --color-header-text: var(--color-ink);
   --color-arena: var(--color-ink);
 
   --color-primary: var(--color-cyan);
-  --color-primary-text: #23796b; /* cyan foncé : lisible en texte sur fond clair */
+  --color-primary-text: #23796b; /* jade foncé : le Jade seul n'est pas lisible en texte sur fond clair */
   --color-primary-light: var(--color-cyan);
-  --color-primary-soft: #e3f3f0;
-  --color-orange-soft: #fff4d1;
-  --color-primary-contrast: var(--color-ink); /* texte sur fond cyan ou orange */
+  --color-primary-soft: var(--color-jade-tint);
+  --color-orange-soft: var(--color-gold-tint);
+  --color-primary-contrast: var(--color-ink); /* texte sur Jade ou Or : le blanc n'est pas assez contrasté */
   --color-accent: var(--color-orange);
 
   --color-success: #1f8a4c;
   --color-success-bg: #e4f4ea;
   --color-warning: #c98a00;
   --color-warning-text: #7a5300;
-  --color-warning-bg: #fff3cc;
+  --color-warning-bg: var(--color-gold-tint);
   --color-danger: #d23b3b;
-  --color-danger-bg: #fbe6e6;
+  --color-danger-bg: #fdeceb;
 
   /* Couleurs des formules (Découverte / Pro / Élite) */
-  --color-tier-free: #a79fb3;
+  --color-tier-free: #a7a3ad;
   --color-tier-pro: var(--color-cyan);
   --color-tier-elite: var(--color-orange);
 
-  /* Formes : angles droits, coins coupés à 45° (comme les formes de la charte) */
-  --radius: 0;
-  --radius-sm: 0;
+  /* Formes : biseau 45° pour agir, étiquette droite pour informer */
+  --radius: 4px;
+  --radius-sm: 4px;
   --cut: 12px;
-  --shadow: 0 1px 2px rgba(20, 8, 34, 0.06);
-  --space-2: 10px;
-  --space-3: 16px;
+  --shadow: 0 1px 3px rgba(20, 6, 31, 0.06);
+  --space-2: 12px;
+  --space-3: 20px;
   --app-max-width: 480px;
 }

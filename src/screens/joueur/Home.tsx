@@ -1,6 +1,6 @@
-import { Square, SquareCheck } from 'lucide-react'
-import { Badge, Card, DomainLabel, Locked, Page, Section } from '../../components/ui'
-import { DOMAIN_ORDER } from '../../config/domains'
+import { Check } from 'lucide-react'
+import { Badge, Card, Locked, Page, Section } from '../../components/ui'
+import { DOMAINS, DOMAIN_ORDER } from '../../config/domains'
 import { getPractitioner } from '../../data/practitioners'
 import { GAMES, gamesOf } from '../../games/registry'
 import { todayKey, useStore } from '../../store/AppStore'
@@ -40,14 +40,20 @@ export function Home() {
       <Section title={`Programme du jour · ${doneCount}/${program.length}`}>
         <div className="progress"><div style={{ width: `${(doneCount / program.length) * 100}%` }} /></div>
         <div className="checklist">
-          {program.map((g) => (
-            <Card key={g.id} className={doneToday.has(g.id) ? 'done' : ''} onClick={() => navigate(`/${g.domain}/${g.id}`)}>
-              <div className="row-between">
-                <span>{doneToday.has(g.id) ? <SquareCheck /> : <Square />} {g.title}</span>
-                <Badge><DomainLabel domain={g.domain} /></Badge>
-              </div>
-            </Card>
-          ))}
+          {program.map((g) => {
+            const d = DOMAINS[g.domain]
+            const done = doneToday.has(g.id)
+            return (
+              <Card key={g.id} className={`exercise ${done ? 'done' : ''}`} onClick={() => navigate(`/${g.domain}/${g.id}`)}>
+                <span className="exercise-icon" aria-hidden><d.icon /></span>
+                <span className="exercise-body">
+                  <span className="exercise-title">{g.title}</span>
+                  <span className="kicker">{d.label}</span>
+                </span>
+                <span className={done ? 'check on' : 'check'} aria-label={done ? 'Fait' : 'À faire'}>{done && <Check />}</span>
+              </Card>
+            )
+          })}
         </div>
       </Section>
 
