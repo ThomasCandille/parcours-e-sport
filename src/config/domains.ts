@@ -10,7 +10,7 @@ export interface DomainInfo {
   tip: string
 }
 
-export const DOMAIN_ORDER: Domain[] = ['kine', 'mental', 'nutrition', 'concentration', 'communication']
+export const DOMAIN_ORDER: Domain[] = ['concentration', 'communication', 'mental', 'kine', 'nutrition']
 
 export const DOMAINS: Record<Domain, DomainInfo> = {
   kine: {
