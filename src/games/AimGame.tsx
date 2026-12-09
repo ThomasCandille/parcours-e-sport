@@ -17,22 +17,19 @@ export default function AimGame({ onFinish }: GameProps) {
 
   useEffect(() => {
     if (!running) return
-    const id = window.setInterval(() => {
-      setLeft((l) => {
-        if (l <= 1) {
-          window.clearInterval(id)
-          setRunning(false)
-          setDone(true)
-          const { hits: h, misses: m } = stats.current
-          const acc = h + m === 0 ? 0 : Math.round((h / (h + m)) * 100)
-          onFinish(h, `précision ${acc} %`, { hits: h, misses: m, acc })
-          return 0
-        }
-        return l - 1
-      })
-    }, 1000)
+    const id = window.setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000)
     return () => window.clearInterval(id)
-  }, [running, onFinish])
+  }, [running])
+
+  // Fin de partie hors du setLeft : React peut rejouer une fonction de mise à jour (StrictMode) et enregistrer deux fois
+  useEffect(() => {
+    if (!running || left > 0) return
+    setRunning(false)
+    setDone(true)
+    const { hits: h, misses: m } = stats.current
+    const acc = h + m === 0 ? 0 : Math.round((h / (h + m)) * 100)
+    onFinish(h, `précision ${acc} %`, { hits: h, misses: m, acc })
+  }, [running, left, onFinish])
 
   const startGame = () => {
     stats.current = { hits: 0, misses: 0 }
