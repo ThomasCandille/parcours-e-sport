@@ -61,12 +61,7 @@ export function makeRoutine(steps: Step[]): ComponentType<GameProps> {
       return (
         <div className="game">
           <p className="muted">{steps.length} étapes · {fmt(total)}</p>
-          <ol className="routine-steps">
-            {steps.filter((s, k) => steps.findIndex((x) => x.label === s.label && x.detail === s.detail) === k).map((s) => (
-              <li key={s.label + s.detail}>{s.label}{s.detail ? ` : ${s.detail}` : ''}</li>
-            ))}
-          </ol>
-          <button className="btn" onClick={start}>Commencer</button>
+          <button className="btn btn-jade btn-block" onClick={start}>Commencer</button>
         </div>
       )
 
