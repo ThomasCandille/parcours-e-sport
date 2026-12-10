@@ -313,3 +313,4 @@ textarea { min-height: 80px; resize: vertical; }
 .dialog::backdrop { background: rgba(20, 6, 31, .6); }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: var(--space-2); }
 .dialog-actions .btn { flex: 1 1 auto; }
+.routine-video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); margin-bottom: var(--space-2); }

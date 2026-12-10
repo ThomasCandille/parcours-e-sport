@@ -9,7 +9,7 @@ import { navigate } from '../../store/router'
 
 export function GameScreen({ id, backTo }: { id: string; backTo: string }) {
   const game = getGame(id)
-  const { addResult, checkups, hasFeature } = useStore()
+  const { addResult, checkups, hasFeature, userName } = useStore()
   const [finishedId, setFinishedId] = useState<string>()
   const addRef = useRef(addResult)
   useEffect(() => {
@@ -24,7 +24,7 @@ export function GameScreen({ id, backTo }: { id: string; backTo: string }) {
   if (!game) return <Page title="Jeu introuvable" backTo={backTo}>{null}</Page>
   const Game = game.component
   // Suivant : dans le programme du jour si l'exercice en fait partie, sinon dans son domaine
-  const program = dailyProgram(checkups.at(-1)?.scores, hasFeature, todayKey())
+  const program = dailyProgram(checkups.at(-1)?.scores, hasFeature, todayKey(), userName)
   const list = program.some((g) => g.id === id) ? program : gamesOf(game.domain).filter((g) => !g.feature || hasFeature(g.feature))
   const next = list[list.findIndex((g) => g.id === id) + 1]
   const body = (

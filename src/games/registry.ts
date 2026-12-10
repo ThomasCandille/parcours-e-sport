@@ -8,6 +8,7 @@ import GoNoGoGame from './GoNoGoGame'
 import MemoryGame from './MemoryGame'
 import { makeQuiz, type QuizQuestion } from './Quiz'
 import ReactionGame from './ReactionGame'
+import { ROCOCO_VIDEO, ROCOCO_PARTS, isRococo } from './rococo'
 import { makeRoutine, type Step } from './Routine'
 import ScenarioGame from './ScenarioGame'
 import StroopGame from './StroopGame'
@@ -66,12 +67,19 @@ const LIST: Omit<GameMeta, 'feature'>[] = [
 
 export const GAMES: GameMeta[] = LIST.map((g) => ({ ...g, feature: g.free ? undefined : 'programs.full' }))
 
-export const getGame = (id: string) => GAMES.find((g) => g.id === id)
+// Hors de GAMES : n'apparaissent ni dans les domaines ni dans le décompte des exercices
+const ROCOCO_GAMES: GameMeta[] = ROCOCO_PARTS.map((p, i) => ({
+  id: `rococo-${i + 1}`, domain: DOMAIN_ORDER[i], title: p.title, description: `Partie ${i + 1} / ${ROCOCO_PARTS.length} de la chorégraphie.`,
+  ...routine(p.steps), component: makeRoutine(p.steps, { src: ROCOCO_VIDEO, start: p.start }),
+}))
+
+export const getGame = (id: string) => GAMES.find((g) => g.id === id) ?? ROCOCO_GAMES.find((g) => g.id === id)
 export const gamesOf = (d: Domain) => GAMES.filter((g) => g.domain === d)
 
 /** Programme du jour : 1 exercice par domaine, en commençant par la priorité du bilan.
  *  Fixe pour la journée (sinon l'exercice fait serait remplacé et jamais coché), et change chaque jour. */
-export function dailyProgram(scores: Record<Domain, number> | undefined, hasFeature: (f: FeatureId) => boolean, day: string) {
+export function dailyProgram(scores: Record<Domain, number> | undefined, hasFeature: (f: FeatureId) => boolean, day: string, userName = '') {
+  if (isRococo(userName)) return ROCOCO_GAMES
   const dayNumber = Math.floor(Date.parse(day) / 86_400_000)
   const order = scores ? [...DOMAIN_ORDER].sort((a, b) => scores[a] - scores[b]) : DOMAIN_ORDER
   return order.map((d) => {
