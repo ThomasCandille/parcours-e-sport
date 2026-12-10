@@ -15,7 +15,7 @@ const MANAGER_ONLY = ['equipe', 'planning']
 
 /** Écran pour un chemin ; null si la route est inconnue (ex. ancienne route enregistrée). */
 function screenFor([section, a, b]: string[]) {
-  if (isDomain(section)) return a ? <GameScreen key={a} id={a} backTo={`/${section}`} /> : <DomainScreen key={section} domain={section} />
+  if (isDomain(section)) return a ? <GameScreen key={a} id={a} backTo={a.startsWith('rococo-') ? '/' : `/${section}`} /> : <DomainScreen key={section} domain={section} />
   switch (section) {
     case 'accueil':
       return <Home />

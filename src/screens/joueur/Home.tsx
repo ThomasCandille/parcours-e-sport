@@ -25,7 +25,7 @@ export function Home() {
   const today = todayKey()
   const doneToday = new Set(results.filter((r) => r.date.startsWith(today)).map((r) => r.gameId))
 
-  const program = dailyProgram(lastCheckup?.scores, hasFeature, today)
+  const program = dailyProgram(lastCheckup?.scores, hasFeature, today, userName)
   const doneCount = program.filter((g) => doneToday.has(g.id)).length
   const streak = streakDays(results.map((r) => r.date.slice(0, 10)))
 
